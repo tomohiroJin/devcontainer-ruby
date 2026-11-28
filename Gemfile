@@ -19,7 +19,7 @@ end
 gem 'debug', '~> 1.11', require: false # 標準のデバッガ (Ruby 3.1+ 同梱後継)
 gem 'rake', '~> 13.4' # ビルドツール
 gem 'rdoc', '~> 8.1' # ドキュメント生成
-gem 'rubocop', '~> 1.92', require: false # コード品質チェック
+gem 'rubocop', '~> 1.93', require: false # コード品質チェック
 gem 'rubocop-performance', '~> 1.27', require: false # パフォーマンス系ルール
 gem 'rubocop-rspec', '~> 3.10', require: false # RSpec 用ルール
 
