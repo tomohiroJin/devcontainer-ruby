@@ -21,7 +21,7 @@ gem 'rake', '~> 13.4' # ビルドツール
 gem 'rdoc', '~> 8.1' # ドキュメント生成
 gem 'rubocop', '~> 1.92', require: false # コード品質チェック
 gem 'rubocop-performance', '~> 1.27', require: false # パフォーマンス系ルール
-gem 'rubocop-rspec', '~> 3.10', require: false # RSpec 用ルール
+gem 'rubocop-rspec', '~> 3.11', require: false # RSpec 用ルール
 
 # 既知の公開脆弱性を CI とローカルで検査
 gem 'bundler-audit', '~> 0.9', require: false
