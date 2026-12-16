@@ -2,6 +2,7 @@
   "recommendations": [
     "Shopify.ruby-lsp",
     "KoichiSasada.vscode-rdbg",
-    "EditorConfig.EditorConfig"
+    "EditorConfig.EditorConfig",
+    "ms-vsliveshare.vsliveshare"
   ]
 }

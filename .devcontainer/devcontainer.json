@@ -1,20 +1,35 @@
 {
   "name": "Ruby Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb"
+  },
+  "mounts": [
+    "source=devcontainer-ruby-history-${devcontainerId},target=/commandhistory,type=volume"
+  ],
+  "containerEnv": {
+    "BUNDLE_APP_CONFIG": "${containerWorkspaceFolder}/.bundle",
+    "TZ": "${localEnv:TZ:Asia/Tokyo}"
+  },
+  "postCreateCommand": "bash scripts/setup.sh",
   "customizations": {
     "vscode": {
       "extensions": [
         "Shopify.ruby-lsp",
         "KoichiSasada.vscode-rdbg",
-        "EditorConfig.EditorConfig"
-      ]
+        "EditorConfig.EditorConfig",
+        "ms-vsliveshare.vsliveshare"
+      ],
+      "settings": {
+        "liveshare.guestApprovalRequired": true
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
     }
-  },
-  "postCreateCommand": "bash scripts/setup.sh",
-  "remoteUser": "vscode",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "containerEnv": {
-    "BUNDLE_APP_CONFIG": "${containerWorkspaceFolder}/.bundle"
   }
 }
