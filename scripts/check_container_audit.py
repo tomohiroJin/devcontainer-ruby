@@ -1,4 +1,10 @@
-"""Block new/fixable findings; retain reviewed, expiring findings in the report."""
+"""Block new/fixable findings; retain reviewed, expiring findings in the report.
+
+The Dev Container is built for amd64 and arm64 (Apple silicon). Package names,
+versions (binNMU suffixes) and findings can differ between the two images, so
+each baseline entry lists the architectures on which it was reviewed, and a
+finding is only accepted on one of those architectures.
+"""
 
 import datetime
 import json
@@ -19,11 +25,20 @@ def identity(result, finding):
     )
 
 
+def architecture(report):
+    """Architecture of the scanned image, as Docker names it (amd64, arm64)."""
+    arch = (report.get("Metadata", {}).get("ImageConfig") or {}).get("architecture")
+    if not arch:
+        raise ValueError("Report has no image architecture (Metadata.ImageConfig)")
+    return arch
+
+
 def evaluate(report, baseline, today):
     if not isinstance(report.get("Results"), list) or not report.get(
         "Metadata", {}
     ).get("OS"):
         raise ValueError("Expected a complete Trivy container report with OS metadata")
+    arch = architecture(report)
     if not any(r.get("Class") == "os-pkgs" for r in report["Results"]):
         raise ValueError("OS vulnerability scan result is missing")
     if not baseline.get("owner") or not baseline.get("tracking_issue"):
@@ -36,6 +51,19 @@ def evaluate(report, baseline, today):
         if UNREVIEWED_MARKER in entry["reason"].upper():
             raise ValueError(
                 "Baseline contains an unreviewed candidate entry: "
+                + " ".join(str(v) for v in identity(entry, entry))
+            )
+        archs = entry.get("Architectures")
+        if not isinstance(archs, list) or not archs or not all(
+            isinstance(a, str) and a for a in archs
+        ):
+            raise ValueError(
+                "Every baseline entry needs the architectures it was reviewed on: "
+                + " ".join(str(v) for v in identity(entry, entry))
+            )
+        if identity(entry, entry) in known:
+            raise ValueError(
+                "Duplicate baseline entry: "
                 + " ".join(str(v) for v in identity(entry, entry))
             )
         known[identity(entry, entry)] = entry
@@ -51,10 +79,13 @@ def evaluate(report, baseline, today):
             entry = known.get(identity(result, finding))
             # Full identity plus FixedVersion so a reviewer can act from the log.
             label = " ".join(str(v) for v in identity(result, finding))
+            label += " arch=" + arch
             if finding.get("FixedVersion"):
                 label += " fixed-in=" + str(finding["FixedVersion"])
             if entry is None:
                 blocked.append(label + ": new finding or changed package/severity")
+            elif arch not in entry["Architectures"]:
+                blocked.append(label + ": not reviewed for this architecture")
             elif entry["kind"] == "unfixed" and finding.get("FixedVersion"):
                 blocked.append(label + ": a fix is now available")
             elif today >= review_due:
@@ -81,6 +112,7 @@ def main():
         for result in report["Results"]
         for finding in result.get("Vulnerabilities") or []
     ) for severity in ("HIGH", "CRITICAL")}
+    print(f"Architecture: {architecture(report)}")
     print(f"Raw findings: HIGH={counts['HIGH']}; CRITICAL={counts['CRITICAL']}")
     print(f"Reviewed: {len(accepted)}; blocking: {len(blocked)}")
     print(f"Owner: {baseline['owner']}; review due: {baseline['review_due']}")
