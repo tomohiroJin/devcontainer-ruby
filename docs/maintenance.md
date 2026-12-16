@@ -1,6 +1,6 @@
 # 開発環境の保守記録
 
-調査日: 2026-11-05（初回）、2026-11-20（再確認・Ruby セキュリティ更新）。対象: Issue #10、基点 `8979c3440d972d16772d93227e4aadb38aea39b2`。
+調査日: 2026-11-05（初回）、2026-11-20（再確認・Ruby セキュリティ更新）、2026-12-16（再監査・Live Share のホスト構成。Issue #20、[下記](#2026-12-16-の再監査と-live-share-のホスト構成)）。対象: Issue #10、基点 `8979c3440d972d16772d93227e4aadb38aea39b2`。
 
 ## 採用方針と一次情報
 
@@ -9,20 +9,20 @@
 | Ruby | 4.0.3 | 4.0.10（11-05 時点は 4.0.9）。2026-11-18 公開の Regexp/String 脆弱性 7 件（一部 RCE の PoC あり）の修正版。4.1 は preview のため対象外 | [4.0.10 リリース](https://www.ruby-lang.org/en/news/2026/11/18/ruby-4-0-10-released/)、[セキュリティ告知](https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/) |
 | Ruby サポート | 未記載 | 4.0 は normal maintenance、終了日は公式に TBD | [公式保守期間](https://www.ruby-lang.org/en/downloads/branches/) |
 | OS | Bookworm | Debian 13 Trixie。不要なパッケージの削減と新しいセキュリティ更新基盤のため移行。LTS 終了予定 2030-06-30 | [Debian リリース](https://www.debian.org/releases/) |
-| Dev Container | MCR Ruby 4 Bookworm、common-utils/github-cli Features | 公式 ruby:4.0.10-slim-trixie（index digest `sha256:a4b3e62b…`）に build-essential/git/sudo/CA と非 root ユーザーのみ追加。不要なグローバル gem/Node/DB ツールを減らす | [公式 Ruby イメージ](https://hub.docker.com/_/ruby) |
+| Dev Container | MCR Ruby 4 Bookworm、common-utils/github-cli Features | 公式 ruby:4.0.10-slim-trixie（index digest `sha256:ccc3afdc…`、12-16 更新。Debian 13.8）に build-essential/git/sudo/CA、基本ツール、Live Share の前提ライブラリ、gh と非 root ユーザーを追加。不要なグローバル gem/Node/DB ツールを減らす | [公式 Ruby イメージ](https://hub.docker.com/_/ruby) |
 | ruby-lsp | 未固定 | 0.26.11 | [RubyGems API](https://rubygems.org/api/v1/gems/ruby-lsp.json) |
-| debug | 未固定 | 1.11.1 | [RubyGems](https://rubygems.org/gems/debug) |
+| debug | 未固定 | 1.11.2（12-16） | [RubyGems](https://rubygems.org/gems/debug) |
 | rake | ~>13.0 | 13.4.2 | [RubyGems](https://rubygems.org/gems/rake) |
 | rdoc | 未固定 | 8.1.0 | [RubyGems](https://rubygems.org/gems/rdoc) |
 | rspec | ~>3.13 | 3.13.2（rspec-core 3.13.7 等） | [RubyGems](https://rubygems.org/gems/rspec) |
-| rubocop | ~>1.86 | 1.92.3 | [RubyGems](https://rubygems.org/gems/rubocop) |
+| rubocop | ~>1.86 | 1.93.0（12-16、Dependabot #14） | [RubyGems](https://rubygems.org/gems/rubocop) |
 | rubocop-performance | 未固定 | 1.27.0 | [RubyGems](https://rubygems.org/gems/rubocop-performance) |
-| rubocop-rspec | 未固定 | 3.10.2 | [RubyGems](https://rubygems.org/gems/rubocop-rspec) |
-| Bundler | 4.0.x（イメージ同梱 4.0.20） | 4.1.0（2026-11-16 安定版、Ruby >= 3.2 対応）。Dockerfile と `BUNDLED WITH` を一致させる | [RubyGems](https://rubygems.org/gems/bundler/versions/4.1.0) |
+| rubocop-rspec | 未固定 | 3.11.0（12-16、Dependabot #18） | [RubyGems](https://rubygems.org/gems/rubocop-rspec) |
+| Bundler | 4.0.x（イメージ同梱 4.0.20） | 4.1.2（12-16。11-20 は 4.1.0）。Dockerfile と `BUNDLED WITH` を一致させる | [RubyGems](https://rubygems.org/gems/bundler/versions/4.1.0) |
 | bundler-audit | なし | 0.9.3、Ruby Advisory Database で全依存を検査 | [RubyGems](https://rubygems.org/gems/bundler-audit) |
-| CI Actions | checkout v4、setup-ruby v1 | checkout v7.0.1、setup-ruby v1.343.0（Ruby 4.0.10 対応版）、setup-go v7.1.0（actionlint 用 Go 1.25.x）、upload-artifact v7.0.2、devcontainers/ci v0.3、trivy-action v0.36.0 をコミット SHA 固定 | 各公式 GitHub リポジトリの tag/commit API |
+| CI Actions | checkout v4、setup-ruby v1 | checkout v7.0.1、setup-ruby v1.349.0（12-16、Dependabot #19。Windows / macOS の Ruby 4.0.10 にも対応）、setup-go v7.1.0（actionlint 用 Go 1.25.x）、upload-artifact v7.0.2、devcontainers/ci v0.3、trivy-action v0.36.0 をコミット SHA 固定 | 各公式 GitHub リポジトリの tag/commit API |
 
-Gemfile の許容範囲とは別に、直接・推移的依存と Bundler はコミットした `Gemfile.lock` で固定する。通常の起動は frozen install、更新担当は `bundle update` 後にテスト・監査・lockfile をまとめてレビューする。Ruby のパッチ更新は `.ruby-version`、Dockerfile のタグ/digest、CI を同時に確認する。週次 Dependabot と CI で追跡し、次回手動見直しは 2026-12-05。
+Gemfile の許容範囲とは別に、直接・推移的依存と Bundler はコミットした `Gemfile.lock` で固定する。通常の起動は frozen install、更新担当は `bundle update` 後にテスト・監査・lockfile をまとめてレビューする。Ruby のパッチ更新は `.ruby-version`、Dockerfile のタグ/digest、CI を同時に確認する。週次 Dependabot と CI で追跡し、次回手動見直しは監査 baseline の期限（2026-12-16 時点の提案は 2026-12-30）に合わせる。
 
 2026-11-20 時点で更新しなかった推移的依存: `diff-lcs` 2.0.0（rspec-expectations/mocks 3.13 系が `< 2.0` を要求）、`prism` 2.x（ruby-lsp 0.26.11 が `< 2.0` を要求）。上流の制約が外れた時点で Dependabot により更新する。
 
@@ -41,7 +41,7 @@ Gemfile の許容範囲とは別に、直接・推移的依存と Bundler はコ
 - [Ruby rdbg Debugger](https://marketplace.visualstudio.com/items?itemName=KoichiSasada.vscode-rdbg): debug gem の開発者による拡張。`.vscode/launch.json` から現在の Ruby/RSpec ファイルをデバッグする。
 - [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig): 既存 `.editorconfig` を反映。
 
-Git UI、Live Share、テーマ、日本語表示、Markdown、Excel viewer、Live Server 等は任意の個人設定として扱い、自動インストールから外した。`.vscode/extensions.json` と Dev Container の必須拡張を一致させた。LSP の実行・フォーマットはコンテナ内で動作する。
+Git UI、テーマ、日本語表示、Markdown、Excel viewer、Live Server 等は任意の個人設定として扱い、自動インストールから外した。Live Share は 2026-12-16 に共同編集のホスト用としてコンテナに導入した（下記）。`.vscode/extensions.json` と Dev Container の拡張を一致させた。LSP の実行・フォーマットはコンテナ内で動作する。
 
 ## 再現と監査
 
@@ -92,3 +92,66 @@ GUI の補完・定義ジャンプ・ブレークポイント・保存時整形�
 ### 2026-11-21 の追加
 
 PR #12 のマージ後、main の CI で、Trivy DB の更新により linux-libc-dev 6.12.117-1 の High が 14 件、新規として検出された。修正版は出ておらず、Debian の状態は `affected`。イメージの内容は変わっていない。baseline に追加し、合計は High 151 件（68 CVE）になった。期限は 2026-12-04 のまま。詳細は [残件一覧](security-follow-up.md)。
+
+## 2026-12-16 の再監査と Live Share のホスト構成
+
+Issue #20。[devcontainer-typescript#23](https://github.com/tomohiroJin/devcontainer-typescript/pull/23) と [devcontainer-python](https://github.com/tomohiroJin/devcontainer-python) の構成を、このリポジトリに当てはめた。調査日 2026-12-16。
+
+### 最新化
+
+| 項目 | 変更 | 理由・確認 |
+| --- | --- | --- |
+| Ruby | 4.0.10 のまま | 2026-12-16 時点で 4.0 系の最新（公式イメージの `4.0` タグも 4.0.10）。4.1 は preview のため対象外 |
+| ベースイメージ | digest `a4b3e62…` → `ccc3afd…`（Dependabot #16） | 同じ 4.0.10 の再ビルド（Debian 13.7 → 13.8）。Kerberos ライブラリなどの CVE が解消した（[残件一覧](security-follow-up.md)） |
+| Bundler | 4.1.0 → 4.1.2 | パッチ更新。Dockerfile と `BUNDLED WITH` を一致させた |
+| JSON（同梱版の置き換え） | 3.1.0 → 3.3.1 | lockfile の json と同じ版。置き換え手順と版の照合は Dockerfile の `JSON_VERSION` で行う |
+| gem | rubocop 1.93.0、rubocop-rspec 3.11.0、debug 1.11.2、erb 6.1.0、reline 0.8.0、rbs 4.3.0 など | `bundle lock --update`。Gemfile の制約は rubocop `~> 1.93`、rubocop-rspec `~> 3.11` に上げた（Dependabot #14 / #18 の内容を含む）。diff-lcs 2.x と prism 2.x は上流の制約で据え置き |
+| lockfile の platform | `arm64-darwin`、`x64-mingw-ucrt` を追加 | macOS / Windows のホストで frozen のまま `bundle install` できるようにするため（CI で確認） |
+| setup-ruby | v1.343.0 → v1.349.0（Dependabot #19） | Windows / macOS の Ruby 4.0.10 に対応 |
+| Trivy | 0.76.2 → 0.77.0 | 2026-12-01 公開の最新安定版 |
+| その他の Actions | 変更なし | checkout v7.0.1、setup-go v7.1.0、upload-artifact v7.0.2、devcontainers/ci v0.3、trivy-action v0.36.0、actionlint 1.7.12 は 12-16 時点の最新 |
+
+### Live Share・GitHub CLI・基本ツール
+
+| 項目 | 内容と理由 |
+| --- | --- |
+| Live Share | `ms-vsliveshare.vsliveshare` をコンテナの拡張に追加し、`liveshare.guestApprovalRequired: true` を既定にした。ゲストはホストの言語サービスを使うため、Ruby LSP・rdbg・EditorConfig がコンテナに入っていることが前提（既存の構成のまま） |
+| `.vsls.json` | `.env` / `.env.*` をゲストから完全に除外（`.env.example` は除く）。`.gitignore` の対象（`vendor/bundle` など）はツリーから隠すだけ |
+| `hostRequirements` | 2 コア / 4GB。Codespaces の最小マシンで動くことを明示。Codespace 作成時に README を開く |
+| Live Share の前提ライブラリ | slim イメージには OpenSSL（libssl3t64）・zlib・libstdc++ だけがあり、ICU と Kerberos がない。`libicu76`、`libkrb5-3`、`libgssapi-krb5-2` を追加した。CI がコンテナ内で `ldconfig -p` により 6 ライブラリの存在を確認する |
+| 基本ツール | slim イメージには git 以外の基本ツールがない。`openssh-client`、`curl`、`jq`、`less`、`bash-completion` を追加した。nano・make は追加していない（make は build-essential に含まれる） |
+| GitHub CLI | 2.107.0。**公開バイナリではなく、公式のソースから golang.org/x/net を v0.64.0 に上げてビルドしている**（下記） |
+| `/etc/gitconfig` | devcontainer-typescript と同じ。github.com の SSH の URL を HTTPS に読み替え、`core.quotepath=false`、`init.defaultBranch=main` など。SSH のままにする設定は `/etc/devcontainer/gitconfig-ssh` |
+| github.com のホスト鍵 | `/etc/ssh/ssh_known_hosts`。CI が指紋を[公式の値](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)と照合 |
+| シェルの履歴 | 名前付きボリューム `/commandhistory`（`devcontainer-ruby-history-${devcontainerId}`）。Debian の既定の `~/.bashrc` に `/etc/devcontainer/bashrc` の読み込みを追加 |
+| タイムゾーン | `TZ` はホストの値、なければ `Asia/Tokyo`。tzdata はベースイメージに含まれる |
+| 改行コード | `.gitattributes` で全テキストを LF に固定（バイナリは `binary`）。RuboCop の `Layout/EndOfLine` も `lf` にした（既定の `native` は Windows で CRLF を要求し、Windows の CI で全ファイルが違反になったため） |
+| ファイル名 | Windows で使えない名前（末尾の空白・ドット、`: * ? " < > \|`、予約名、大文字小文字だけの違い）がないことを `git ls-files` で確認した |
+
+**gh をソースからビルドしている理由**: gh の最新リリース 2.107.0（2026-12-10）の公開バイナリは golang.org/x/net v0.63.0 を含み、Trivy が High 2 件（CVE-2026-97044、CVE-2026-97047。v0.64.0 で修正）を検出する。監査ゲートは修正版のある指摘を baseline に入れず失敗させるため、Dockerfile の `gh-build` 段で次のようにビルドしている。
+
+- `git clone --branch v2.107.0 https://github.com/cli/cli` の結果がコミット `402901d…` であることを照合する。
+- `go get golang.org/x/net@v0.64.0` と `go mod tidy` を実行し、変更が `go.mod` / `go.sum` だけであることを確認する（作業環境での確認では `go.mod` の差分は x/net の 1 行）。モジュールは Go のチェックサムデータベースで検証される。
+- Go は公式 `golang:1.27.5-trixie`（digest 固定）。完成イメージには gh のバイナリと bash 補完だけをコピーする。
+
+gh の trunk はすでに x/net v0.64.0 を使っている。**x/net ≥ v0.64.0 を含む gh がリリースされたら、この段を削除し、GitHub の署名付き apt リポジトリ（`https://cli.github.com/packages`）からの導入に戻す**。鍵と手順は devcontainer-typescript の `.devcontainer/apt/` と Dockerfile と同じものを使う（鍵の SHA-256 は `6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b`）。Debian の `gh` は古いため使わない。
+
+### CI
+
+- `container-security` を amd64（`ubuntu-latest`）と arm64（`ubuntu-24.04-arm`）のマトリクスにした。両方でビルド、コンテナ内のテスト一式、上記のツール・設定の確認、Trivy、ゲートを実行する。artifact は `ruby-container-audit-amd64` / `-arm64`。
+- 監査ゲートをアーキテクチャ対応にした（[CI 方針](ci-security-policy.md#amd64--arm64)）。判定テストは 11 件から 16 件。
+- `RSpec & RuboCop` を Ubuntu / Windows / macOS のマトリクスにした。全 OS で LF でのチェックアウトの確認、RuboCop、RSpec を実行する。bundler-audit と artifact は Ubuntu だけ。
+- ジョブ名が `RSpec & RuboCop (<os>)`、`container-security (<arch>)` に変わった。ブランチ保護で必須チェックを指定している場合は、名前の更新が必要。
+
+### 検証
+
+作業環境で確認したこと:
+
+- 公式 `ruby:4.0.10-trixie`（非 slim。コンパイラを含む）で、`scripts/setup.sh`（38 gems の frozen install）、RSpec **67 examples / 0 failures**、RuboCop **27 files / no offenses**、`scripts/test_editor_features.rb` の 8 項目、bundler-audit **0 件**（ruby-advisory-db `d11a2222`、2026-12-13）。root で実行したため、GEM_HOME の権限の確認は CI（vscode ユーザー）を正とする。
+- 監査ゲートの判定テスト 16 件。CI のログから再構成した両アーキテクチャのレポートで、新しい baseline の判定が `blocking: 0` になること。
+- gh のビルド段（golang イメージ、x/net の変更と `go version -m` の確認）。
+- actionlint 1.7.12。github.com のホスト鍵の指紋。
+
+CI でだけ確認したこと（作業環境から deb.debian.org に到達できず、apt 段を含むイメージをビルドできないため）: amd64 / arm64 の Dev Container のビルドとコンテナ内の全確認、Trivy のスキャンとゲート、Windows / macOS のホストでの RuboCop・RSpec と LF でのチェックアウト。
+
+未検証: Docker Desktop（macOS / Windows）上での Dev Container の起動、Codespaces の作成、Live Share のセッション（拡張の導入、ゲストの参加承認、ゲスト側の補完・診断、`.vsls.json` による除外）、VS Code の GUI 操作。Marketplace に到達できないため、Live Share 拡張の設定定義との照合もしていない。
