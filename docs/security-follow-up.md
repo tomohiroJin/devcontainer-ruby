@@ -1,6 +1,6 @@
 # 未解消のコンテナ監査指摘
 
-## 2026-12-16 の再評価（現行、承認待ち）
+## 2026-12-16 の再評価（現行、2026-12-17 承認）
 
 **main の CI（container-security）の失敗の原因**: 週次の CI run [49375395314](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49375395314)（2026-12-14）で、監査ゲートが次の 2 種類の理由で失敗していた。設計どおりの停止で、検査の不具合ではない。
 
@@ -19,7 +19,7 @@
 - Live Share 用に明示的に導入した libicu76・libkrb5-3・libgssapi-krb5-2 には High/Critical の指摘はない。
 - gh をソースからビルドした後の CI run [49851162657](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49851162657) で、両アーキテクチャとも検出は上記の OS パッケージ 115 件だけになり（gh の 2 件は消えた）、ゲートは `Reviewed: 115; blocking: 0` で成功した。
 
-**承認は未了**。baseline の `approval` は `PENDING` で、提案した次回期限は **2026-12-30**（2 週間、従来と同じ間隔）。Critical 3 件（linux-libc-dev 2 件、openssh-client 1 件）を含むため、受け入れの可否と期限はメンテナーが判断する。ゲートは `approval` を読まないため、承認前に main へマージすると未承認の baseline でゲートが通る点に注意する。
+**2026-12-17（JST）にメンテナー（tomohiroJin）が PR #21 のレビューで承認した。** 対象は下記の 115 件（High 112、Critical 3、amd64 / arm64 共通）と期限 **2026-12-30**（2 週間、従来と同じ間隔）で、baseline の `approval` に記録した。Critical 3 件（linux-libc-dev 2 件、openssh-client 1 件）を含む。ゲートは `approval` を読まないため、承認の記録は baseline とこの文書で管理する。
 
 追跡: [Issue #20](https://github.com/tomohiroJin/devcontainer-ruby/issues/20)。担当: Repository メンテナー。
 

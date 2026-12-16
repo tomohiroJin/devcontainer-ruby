@@ -25,7 +25,7 @@
 | gh（2026-12-16 追加。Issue #20） | GitHub CLI 2.107.0 を公式のソース（タグとコミットを照合）から golang.org/x/net v0.64.0 でビルドした Go バイナリ | 公開バイナリの x/net v0.63.0 にある High 2 件（v0.64.0 で修正）を避けるため。2026-12-16 のスキャンで High/Critical なし。gh の次のリリースが x/net ≥ v0.64.0 を含んだら公式 apt リポジトリに戻す（[保守記録](maintenance.md)） |
 | libperl5.40、perl、perl-base、perl-modules-5.40 | [Perl 内容](https://packages.debian.org/trixie/amd64/perl/filelist)。開発ツールや hooks から使用可能 | スクリプト/Repository hooks を実行すると interpreter に到達する。信頼しない hooks を実行しない。未使用の保証はしない |
 
-担当・追跡 Issue・期限（2026-11-12 → 2026-12-04 → 2026-12-16 の再評価で 2026-12-30 を提案、承認待ち）は [残件一覧](security-follow-up.md) を保持する。期限はゲートで当日 UTC 00:00（JST 09:00）から有効。正式な更新は [CI 方針](ci-security-policy.md) の人による再評価を必須とし、週次の自動延長は行わない。
+担当・追跡 Issue・期限（2026-11-12 → 2026-12-04 → 2026-12-16 の再評価で 2026-12-30、2026-12-17 に承認）は [残件一覧](security-follow-up.md) を保持する。期限はゲートで当日 UTC 00:00（JST 09:00）から有効。正式な更新は [CI 方針](ci-security-policy.md) の人による再評価を必須とし、週次の自動延長は行わない。
 
 実物確認: `ruby-issue10-lean` 内の `dpkg-query -W` で Git が libcurl3t64-gnutls/libexpat1/zlib1g/perl に依存し、build-essential → libc6-dev → linux-libc-dev の依存関係を確認した。`dpkg -L linux-libc-dev` の内容は `/usr/include/` 配下のヘッダであり、プロセスの UID は1000だった。これは各 CVE の悪用実験を行ったという意味ではない。
 

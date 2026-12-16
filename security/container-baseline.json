@@ -4,7 +4,7 @@
   "review_due": "2026-12-30",
   "reviewed_on": "2026-12-16",
   "source": "Findings list ('List High and Critical findings' step) of https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49849028223, jobs container-security (amd64) and (arm64); artifacts ruby-container-audit-amd64/-arm64",
-  "approval": "PENDING: not approved yet. Proposed in PR #21 for the maintainer's review: every entry below and the review_due date. The gate does not read this field; any new, changed, fixable, expired or other-architecture finding still blocks.",
+  "approval": "APPROVED by tomohiroJin (repository maintainer) on 2026-12-17 (JST) in the review of PR #21: accepted all 115 unfixed entries (High 112, Critical 3; amd64 and arm64) and the 2026-12-30 due date. The gate does not read this field; any new, changed, fixable, expired or other-architecture finding still blocks.",
   "updated_on": "2026-12-16",
   "findings": [
     {
