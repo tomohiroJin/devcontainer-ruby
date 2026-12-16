@@ -13,6 +13,8 @@ AllCops:
     - 'vendor/**/*'         # bundler の vendor ディレクトリ
 
 # Layout（レイアウト関連）
+Layout/EndOfLine:
+  EnforcedStyle: lf # .gitattributes / .editorconfig と同じく LF に統一（既定の native では Windows で CRLF を要求する）
 Layout/LineEndStringConcatenationIndentation:
   Enabled: false # デファクトスタンダード外のため無効化
 
