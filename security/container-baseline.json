@@ -4,8 +4,8 @@
   "review_due": "2026-12-30",
   "reviewed_on": "2026-12-16",
   "source": "Findings list ('List High and Critical findings' step) of https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49849028223, jobs container-security (amd64) and (arm64); artifacts ruby-container-audit-amd64/-arm64",
-  "approval": "APPROVED by tomohiroJin (repository maintainer) on 2026-12-17 (JST) in the review of PR #21: accepted all 115 unfixed entries (High 112, Critical 3; amd64 and arm64) and the 2026-12-30 due date. The gate does not read this field; any new, changed, fixable, expired or other-architecture finding still blocks.",
-  "updated_on": "2026-12-16",
+  "approval": "APPROVED by tomohiroJin (repository maintainer) on 2026-12-17 (JST) in the review of PR #21: accepted all 115 unfixed entries (High 112, Critical 3; amd64 and arm64) and the 2026-12-30 due date. On 2026-12-17 (JST) the maintainer additionally approved, in the same review, the 4 entries of CVE-2026-137717 (krb5, High; amd64 and arm64) first reported in CI run 49907147142, with the same due date: 119 entries in total (High 116, Critical 3). The gate does not read this field; any new, changed, fixable, expired or other-architecture finding still blocks.",
+  "updated_on": "2026-12-17",
   "findings": [
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -1616,6 +1616,62 @@
         "arm64"
       ],
       "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137717",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libgssapi-krb5-2 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libgssapi-krb5-2. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137717",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libk5crypto3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libk5crypto3. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137717",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libkrb5-3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5-3. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137717",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libkrb5support0 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5support0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
     }
   ]
 }

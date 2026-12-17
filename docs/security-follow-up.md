@@ -21,6 +21,11 @@
 
 **2026-12-17（JST）にメンテナー（tomohiroJin）が PR #21 のレビューで承認した。** 対象は下記の 115 件（High 112、Critical 3、amd64 / arm64 共通）と期限 **2026-12-30**（2 週間、従来と同じ間隔）で、baseline の `approval` に記録した。Critical 3 件（linux-libc-dev 2 件、openssh-client 1 件）を含む。ゲートは `approval` を読まないため、承認の記録は baseline とこの文書で管理する。
 
+**2026-12-17 の追加（承認済み）**: 上記の承認後、手動の CI run [49907147142](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49907147142)（2026-12-16 21:17 UTC、Trivy 0.77.0）で、Trivy DB の更新により krb5 の [CVE-2026-137717](https://security-tracker.debian.org/tracker/CVE-2026-137717)（High、「krb5: Denial of Service via KDC stack exhaustion」、Debian の状態は `affected`、修正版なし）が libgssapi-krb5-2・libk5crypto3・libkrb5-3・libkrb5support0（1.21.3-5+deb13u2）に新規で検出され、ゲートが両アーキテクチャで止めた。メンテナー（tomohiroJin）が同日これを確認し、同じ期限（2026-12-30）で 4 entry の追加を承認した。baseline は計 119 entry（High 116、Critical 3）になった。下の表は 12-16 の再評価時点の 115 件で、この 4 件は含まない。
+
+- このコンテナは KDC を動かさず Kerberos も未設定だが、未到達の根拠にはしない（[露出評価](security-exposure.md)）。4 パッケージは git と Live Share の前提で、削除できない。
+- 同じ run では、baseline にある linux-libc-dev 6.12.122-1 の 15 entry が検出されなかった（検出は High 102、Critical 2）。Trivy DB 側の変化とみられるが原因は未確認で、entry は期限の再評価まで残している。
+
 追跡: [Issue #20](https://github.com/tomohiroJin/devcontainer-ruby/issues/20)。担当: Repository メンテナー。
 
 | CVE | パッケージ | 深刻度 | 区分 | Debian の状態 | 概要（Trivy DB の title） |
