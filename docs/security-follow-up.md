@@ -1,6 +1,106 @@
 # 未解消のコンテナ監査指摘
 
-## 2026-11-21 の追加（現行）
+## 2026-12-16 の再評価（現行、2026-12-17 承認）
+
+**main の CI（container-security）の失敗の原因**: 週次の CI run [49375395314](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49375395314)（2026-12-14）で、監査ゲートが次の 2 種類の理由で失敗していた。設計どおりの停止で、検査の不具合ではない。
+
+- baseline の期限 **2026-12-04** の失効。残っていた既知の指摘はすべて「reviewed finding expired」になった。
+- 新規・版変更: Debian の更新で linux-libc-dev が 6.12.117-1 → 6.12.121-1 に上がり、その全 CVE が別の識別子になった（Critical 1 件を含む）。Trivy DB の更新で libexpat1 の CVE-2026-137992 も追加された。
+
+**この PR での対応**: まず修正で減らし、残りを再評価した。
+
+- ベースイメージの digest 更新（Dependabot #16、`a4b3e62` → `ccc3afd`。Debian 13.7 → 13.8）と `apt-get upgrade` で、**74 entry（32 CVE）が解消**した。Kerberos ライブラリ 4 パッケージの 14 CVE（56 entry）、sudo の CVE-2026-96512、linux-libc-dev の 17 CVE など。
+- GitHub CLI の公開バイナリ（2.107.0）にある golang.org/x/net v0.63.0 の High 2 件（CVE-2026-97044、CVE-2026-97047、v0.64.0 で修正済み）は、修正版があるため baseline に入れられない。gh をソースから x/net v0.64.0 でビルドして解消した（[露出評価](security-exposure.md)、[保守記録](maintenance.md)）。
+- 残りは PR #21 の CI run [49849028223](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49849028223) の Trivy **0.77.0** で、amd64 と arm64 とも **High 112 件 / Critical 3 件（68 CVE）**、すべて修正版なし（Debian の状態は `affected` 111 件、`fix_deferred` 4 件）。両アーキテクチャの検出は完全に一致した。全件を `Architectures: ["amd64", "arm64"]` 付きで [baseline](../security/container-baseline.json) に記録した。
+  - 継続（前回と同じ識別子）: 61 entry。
+  - 導入版の変更: linux-libc-dev 6.12.117-1 → 6.12.122-1 の 16 entry。
+  - 新規（Trivy DB の追加）: 28 entry。linux-libc-dev 22 件（Critical 2 件を含む）、dpkg 系 3 件、libexpat1・libsqlite3-0・sudo（sudo_logsrvd）各 1 件。
+  - この PR のパッケージ追加によるもの: openssh-client 6 件（**Critical 1 件**: CVE-2026-60002）、curl / libcurl4t64 4 件（libcurl3t64-gnutls と同じ 2 CVE）。
+- Live Share 用に明示的に導入した libicu76・libkrb5-3・libgssapi-krb5-2 には High/Critical の指摘はない。
+- gh をソースからビルドした後の CI run [49851162657](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49851162657) で、両アーキテクチャとも検出は上記の OS パッケージ 115 件だけになり（gh の 2 件は消えた）、ゲートは `Reviewed: 115; blocking: 0` で成功した。
+
+**2026-12-17（JST）にメンテナー（tomohiroJin）が PR #21 のレビューで承認した。** 対象は下記の 115 件（High 112、Critical 3、amd64 / arm64 共通）と期限 **2026-12-30**（2 週間、従来と同じ間隔）で、baseline の `approval` に記録した。Critical 3 件（linux-libc-dev 2 件、openssh-client 1 件）を含む。ゲートは `approval` を読まないため、承認の記録は baseline とこの文書で管理する。
+
+**2026-12-17 の追加（承認済み）**: 上記の承認後、手動の CI run [49907147142](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49907147142)（2026-12-16 21:17 UTC、Trivy 0.77.0）で、Trivy DB の更新により krb5 の [CVE-2026-137717](https://security-tracker.debian.org/tracker/CVE-2026-137717)（High、「krb5: Denial of Service via KDC stack exhaustion」、Debian の状態は `affected`、修正版なし）が libgssapi-krb5-2・libk5crypto3・libkrb5-3・libkrb5support0（1.21.3-5+deb13u2）に新規で検出され、ゲートが両アーキテクチャで止めた。メンテナー（tomohiroJin）が同日これを確認し、同じ期限（2026-12-30）で 4 entry の追加を承認した。baseline は計 119 entry（High 116、Critical 3）になった。下の表は 12-16 の再評価時点の 115 件で、この 4 件は含まない。
+
+- このコンテナは KDC を動かさず Kerberos も未設定だが、未到達の根拠にはしない（[露出評価](security-exposure.md)）。4 パッケージは git と Live Share の前提で、削除できない。
+- 同じ run では、baseline にある linux-libc-dev 6.12.122-1 の 15 entry が検出されなかった（検出は High 102、Critical 2）。Trivy DB 側の変化とみられるが原因は未確認で、entry は期限の再評価まで残している。
+
+追跡: [Issue #20](https://github.com/tomohiroJin/devcontainer-ruby/issues/20)。担当: Repository メンテナー。
+
+| CVE | パッケージ | 深刻度 | 区分 | Debian の状態 | 概要（Trivy DB の title） |
+| --- | --- | --- | --- | --- | --- |
+| [CVE-2013-7445](https://security-tracker.debian.org/tracker/CVE-2013-7445) | linux-libc-dev | High | 導入版の変更 | affected | kernel: memory exhaustion via crafted Graphics Execution Manager (GEM) objects |
+| [CVE-2019-19449](https://security-tracker.debian.org/tracker/CVE-2019-19449) | linux-libc-dev | High | 導入版の変更 | affected | kernel: mounting a crafted f2fs filesystem image can lead to slab-out-of-bounds read access in f2fs_build_segment_manager in fs/f2fs/segment.c |
+| [CVE-2019-19814](https://security-tracker.debian.org/tracker/CVE-2019-19814) | linux-libc-dev | High | 導入版の変更 | affected | kernel: out-of-bounds write in __remove_dirty_segment in fs/f2fs/segment.c |
+| [CVE-2021-3847](https://security-tracker.debian.org/tracker/CVE-2021-3847) | linux-libc-dev | High | 導入版の変更 | affected | kernel: low-privileged user privileges escalation |
+| [CVE-2021-3864](https://security-tracker.debian.org/tracker/CVE-2021-3864) | linux-libc-dev | High | 導入版の変更 | affected | kernel: descendant's dumpable setting with certain SUID binaries |
+| [CVE-2024-21803](https://security-tracker.debian.org/tracker/CVE-2024-21803) | linux-libc-dev | High | 導入版の変更 | affected | kernel: bluetooth: use-after-free vulnerability in af_bluetooth.c |
+| [CVE-2024-58015](https://security-tracker.debian.org/tracker/CVE-2024-58015) | linux-libc-dev | High | 導入版の変更 | affected | kernel: wifi: ath12k: Fix for out-of bound access error |
+| [CVE-2025-69720](https://security-tracker.debian.org/tracker/CVE-2025-69720) | libtinfo6, ncurses-base, ncurses-bin | High | 継続 | affected | ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution. |
+| [CVE-2026-0004](https://security-tracker.debian.org/tracker/CVE-2026-0004) | linux-libc-dev | High | 導入版の変更 | affected | A transient execution vulnerability in some AMD processors may allow a ... |
+| [CVE-2026-8458](https://security-tracker.debian.org/tracker/CVE-2026-8458) | curl, libcurl3t64-gnutls, libcurl4t64 | High | 継続、追加パッケージ | affected | curl: libcurl: Unauthorized connection reuse due to a logical error |
+| [CVE-2026-9538](https://security-tracker.debian.org/tracker/CVE-2026-9538) | libperl5.40, perl, perl-base, perl-modules-5.40 | High | 継続 | fix_deferred | perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size |
+| [CVE-2026-12064](https://security-tracker.debian.org/tracker/CVE-2026-12064) | curl, libcurl3t64-gnutls, libcurl4t64 | High | 継続、追加パッケージ | affected | curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP |
+| [CVE-2026-16742](https://security-tracker.debian.org/tracker/CVE-2026-16742) | libsystemd0, libudev1 | High | 継続 | affected | systemd: systemd-homed: Local privilege escalation via missing home-record signature verification |
+| [CVE-2026-23102](https://security-tracker.debian.org/tracker/CVE-2026-23102) | linux-libc-dev | High | 導入版の変更 | affected | kernel: Linux kernel: Denial of Service due to incorrect SVE context restoration |
+| [CVE-2026-31568](https://security-tracker.debian.org/tracker/CVE-2026-31568) | linux-libc-dev | High | 導入版の変更 | affected | kernel: s390/mm: Add missing secure storage access fixups for donated memory |
+| [CVE-2026-46279](https://security-tracker.debian.org/tracker/CVE-2026-46279) | linux-libc-dev | High | 導入版の変更 | affected | kernel: mm/alloc_tag: clear codetag for pages allocated before page_ext initialization |
+| [CVE-2026-54369](https://security-tracker.debian.org/tracker/CVE-2026-54369) | libacl1 | High | 継続 | affected | acl: Symlink traversal privilege escalation via libacl functions |
+| [CVE-2026-59999](https://security-tracker.debian.org/tracker/CVE-2026-59999) | openssh-client | High | 追加パッケージ | affected | openssh: OpenSSH sshd: Security bypass due to incorrect handling of forwarding and tunneling options |
+| [CVE-2026-60000](https://security-tracker.debian.org/tracker/CVE-2026-60000) | openssh-client | High | 追加パッケージ | affected | openssh: OpenSSH: Denial of Service via excessive GSSAPI authentication attempts |
+| [CVE-2026-60002](https://security-tracker.debian.org/tracker/CVE-2026-60002) | openssh-client | Critical | 追加パッケージ | affected | openssh: OpenSSH: Use-after-free vulnerability during host key re-exchange on the client side |
+| [CVE-2026-72042](https://security-tracker.debian.org/tracker/CVE-2026-72042) | linux-libc-dev | High | 導入版の変更 | affected | kernel: ipmi: Fix user refcount underflow in event delivery |
+| [CVE-2026-76642](https://security-tracker.debian.org/tracker/CVE-2026-76642) | bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux | High | 継続 | affected | util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks |
+| [CVE-2026-78408](https://security-tracker.debian.org/tracker/CVE-2026-78408) | bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux | High | 継続 | affected | util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority |
+| [CVE-2026-78409](https://security-tracker.debian.org/tracker/CVE-2026-78409) | bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux | High | 継続 | affected | util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks |
+| [CVE-2026-78410](https://security-tracker.debian.org/tracker/CVE-2026-78410) | bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux | High | 継続 | affected | util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection |
+| [CVE-2026-89675](https://security-tracker.debian.org/tracker/CVE-2026-89675) | linux-libc-dev | High | 導入版の変更 | affected | kernel: nfsd: fix UAF in async copy cancel and shutdown |
+| [CVE-2026-90315](https://security-tracker.debian.org/tracker/CVE-2026-90315) | linux-libc-dev | High | 導入版の変更 | affected | kernel: PCI/sysfs: Add lockdown checks to legacy I/O and memory handlers |
+| [CVE-2026-91094](https://security-tracker.debian.org/tracker/CVE-2026-91094) | dpkg, dpkg-dev, libdpkg-perl | High | 新規（DB 追加） | affected | dpkg: dpkg: Arbitrary file modification or deletion via symlink traversal in quilt packages |
+| [CVE-2026-98118](https://security-tracker.debian.org/tracker/CVE-2026-98118) | linux-libc-dev | High | 導入版の変更 | affected | kernel: netfs: Fix readahead synchronisation issues by loading all folios upfront |
+| [CVE-2026-98364](https://security-tracker.debian.org/tracker/CVE-2026-98364) | linux-libc-dev | High | 導入版の変更 | affected | kernel: xfrm: hold net_device reference under RCU in bundle creation |
+| [CVE-2026-105437](https://security-tracker.debian.org/tracker/CVE-2026-105437) | git, git-man | High | 継続 | affected | git: git: Heap corruption via integer overflow in merge size calculations |
+| [CVE-2026-106553](https://security-tracker.debian.org/tracker/CVE-2026-106553) | openssh-client | High | 追加パッケージ | affected | openssh: OpenSSH: Credential disclosure via failed GSSAPI authentication |
+| [CVE-2026-106555](https://security-tracker.debian.org/tracker/CVE-2026-106555) | openssh-client | High | 追加パッケージ | affected | openssh: OpenSSH: Information disclosure via GSSAPI authentication state persistence |
+| [CVE-2026-106583](https://security-tracker.debian.org/tracker/CVE-2026-106583) | openssh-client | High | 追加パッケージ | affected | openssh: openssh: Command injection via unvalidated command-line username |
+| [CVE-2026-111760](https://security-tracker.debian.org/tracker/CVE-2026-111760) | git, git-man | High | 継続 | affected | git: Git: Arbitrary code execution via unsafe submodule metadata during recursive clones |
+| [CVE-2026-113351](https://security-tracker.debian.org/tracker/CVE-2026-113351) | libexpat1 | High | 継続 | affected | expat: expat: Denial of Service via improper memory tracking in XML_ParserReset |
+| [CVE-2026-114466](https://security-tracker.debian.org/tracker/CVE-2026-114466) | git, git-man | High | 継続 | affected | git: git: Arbitrary file system access via fast-import features |
+| [CVE-2026-115506](https://security-tracker.debian.org/tracker/CVE-2026-115506) | libexpat1 | High | 継続 | affected | expat: expat: Denial of Service via delayed entity amplification detection |
+| [CVE-2026-117610](https://security-tracker.debian.org/tracker/CVE-2026-117610) | libexpat1 | High | 継続 | affected | expat: expat: Denial of Service via NULL pointer dereference in external entity parsing |
+| [CVE-2026-118370](https://security-tracker.debian.org/tracker/CVE-2026-118370) | libexpat1 | High | 継続 | affected | expat: expat: Denial of Service via integer overflow during XML attribute parsing |
+| [CVE-2026-119373](https://security-tracker.debian.org/tracker/CVE-2026-119373) | libsqlite3-0 | High | 継続 | affected | sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5 |
+| [CVE-2026-119374](https://security-tracker.debian.org/tracker/CVE-2026-119374) | libsqlite3-0 | High | 継続 | affected | sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index |
+| [CVE-2026-119379](https://security-tracker.debian.org/tracker/CVE-2026-119379) | libsqlite3-0 | High | 継続 | affected | sqlite: sqlite: Arbitrary code execution via crafted session changesets |
+| [CVE-2026-119586](https://security-tracker.debian.org/tracker/CVE-2026-119586) | libsqlite3-0 | High | 新規（DB 追加） | affected | sqlite: sqlite: Arbitrary command execution via .recover command |
+| [CVE-2026-137992](https://security-tracker.debian.org/tracker/CVE-2026-137992) | libexpat1 | High | 新規（DB 追加） | affected | expat: expat: Denial of Service via duplicate XML attribute declarations |
+| [CVE-2026-139082](https://security-tracker.debian.org/tracker/CVE-2026-139082) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via race condition in Bluetooth L2CAP |
+| [CVE-2026-139120](https://security-tracker.debian.org/tracker/CVE-2026-139120) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: arbitrary code execution via race condition in blk-mq queue initialization |
+| [CVE-2026-139706](https://security-tracker.debian.org/tracker/CVE-2026-139706) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via integer underflow in rsassa_pkcs1_sign |
+| [CVE-2026-139738](https://security-tracker.debian.org/tracker/CVE-2026-139738) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: ath12k: Denial of Service via improper DMA unmapping |
+| [CVE-2026-139795](https://security-tracker.debian.org/tracker/CVE-2026-139795) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: mana: Denial of Service via unhandled throttled event notifications |
+| [CVE-2026-142930](https://security-tracker.debian.org/tracker/CVE-2026-142930) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Use-after-free via stale pointer access in ath12k Wi-Fi driver |
+| [CVE-2026-143060](https://security-tracker.debian.org/tracker/CVE-2026-143060) | linux-libc-dev | Critical | 新規（DB 追加） | affected | kernel: kernel: ksmbd: Unauthorized file access via improper access control evaluation |
+| [CVE-2026-143188](https://security-tracker.debian.org/tracker/CVE-2026-143188) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via continuous stream of empty TLS records |
+| [CVE-2026-143230](https://security-tracker.debian.org/tracker/CVE-2026-143230) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via NULL pointer dereference in ice driver XDP handling |
+| [CVE-2026-143240](https://security-tracker.debian.org/tracker/CVE-2026-143240) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via unthrottled TCP receive queue processing |
+| [CVE-2026-143286](https://security-tracker.debian.org/tracker/CVE-2026-143286) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Authentication bypass in NVMe target via host key update failure |
+| [CVE-2026-143400](https://security-tracker.debian.org/tracker/CVE-2026-143400) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Privilege escalation via unchecked RX buffer length in virtio_net |
+| [CVE-2026-143470](https://security-tracker.debian.org/tracker/CVE-2026-143470) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via recursive connection expiration in IPVS |
+| [CVE-2026-143471](https://security-tracker.debian.org/tracker/CVE-2026-143471) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of service in IPVS via race condition during connection deletion |
+| [CVE-2026-143483](https://security-tracker.debian.org/tracker/CVE-2026-143483) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Use-after-free via race condition in ALSA timer subsystem |
+| [CVE-2026-143506](https://security-tracker.debian.org/tracker/CVE-2026-143506) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Use-after-free vulnerability via invalid SMB write response length |
+| [CVE-2026-143579](https://security-tracker.debian.org/tracker/CVE-2026-143579) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via out-of-bounds read in IPv6 extension header handling |
+| [CVE-2026-143633](https://security-tracker.debian.org/tracker/CVE-2026-143633) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Memory corruption via missing backup buffer size validation in vmwgfx driver |
+| [CVE-2026-143661](https://security-tracker.debian.org/tracker/CVE-2026-143661) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Use-after-free vulnerability in DRM GPU scheduler via race condition during entity teardown |
+| [CVE-2026-143763](https://security-tracker.debian.org/tracker/CVE-2026-143763) | linux-libc-dev | High | 新規（DB 追加） | affected | kernel: kernel: Denial of Service via use-after-free in Bluetooth subsystem |
+| [CVE-2026-145924](https://security-tracker.debian.org/tracker/CVE-2026-145924) | linux-libc-dev | Critical | 新規（DB 追加） | affected | In the Linux kernel, the following vulnerability has been resolved:  x ... |
+| [CVE-2026-145925](https://security-tracker.debian.org/tracker/CVE-2026-145925) | linux-libc-dev | High | 新規（DB 追加） | affected | In the Linux kernel, the following vulnerability has been resolved:  x ... |
+| [CVE-2026-150135](https://security-tracker.debian.org/tracker/CVE-2026-150135) | sudo | High | 新規（DB 追加） | affected | sudo: sudo: Denial of Service via NULL pointer dereference in sudo_logsrvd |
+
+
+## 2026-11-21 の追加（履歴）
 
 main への push で走った CI run [44872905051](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/44872905051) で、監査ゲートが linux-libc-dev 6.12.117-1 の High を 14 件、新規として検出した。
 - 前回 PR の最終実行（04:27 UTC）から main の実行（05:54 UTC）の間に Trivy DB が更新され、2026-11-20 公開のカーネル CVE が追加されたもの。イメージの内容は変わっていない（パッケージ数 164、Debian 13.7）。
@@ -10,7 +110,7 @@ main への push で走った CI run [44872905051](https://github.com/tomohiroJi
 
 **2026-11-21 にメンテナー（tomohiroJin）が PR #13 のレビューで承認した。** 11-20 の再評価と追加分を合わせた 151 件、および期限 2026-12-04 が対象（baseline の `approval` に記録）。ゲートはこの欄を判定しないため、新規・変更・修正版の提供・期限切れは引き続き失敗する。
 
-## 2026-11-20 の再評価
+## 2026-11-20 の再評価（履歴）
 
 対象: PR の CI run [44761714650](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/44761714650)（失敗、期限切れ）と [44762695742](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/44762695742)（baseline 更新後）。`ruby:4.0.10-slim-trixie` ベース、イメージ config digest `sha256:98aeab17de98e1562cdc2a918990dba7395e094cc37652864039826ff67928d4`、Debian 13.7、パッケージ 164、Trivy 0.76.2。Critical **0 件**、High **137 件（54 CVE）**。修正バージョンが DB に掲載されている指摘は **0 件**（ゲート出力に `fixed-in=` なし）。全件の識別子は [baseline](../security/container-baseline.json) に、生の Trivy JSON は両 run の `ruby-container-audit` artifact（GitHub の保持期間 90 日）にある。この作業環境からは artifact ストレージに到達できなかったため、ゲートのログに出力された Class/Type/CVE/パッケージ/導入版/深刻度から baseline を作成した。
 

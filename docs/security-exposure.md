@@ -1,6 +1,6 @@
 # 未修正パッケージの露出評価
 
-評価日: 2026-11-06 JST（監査実行日 2026-11-05 UTC）、2026-11-20 再評価（CI run 44761714650）。対象は [監査記録](container-audit.json) と [厳密な baseline](../security/container-baseline.json) にある導入版のみ。全指摘の Debian 修正版は当該 Trivy DB で未提供。これは無影響の証拠ではない。CVE 別の公式情報は [残件一覧](security-follow-up.md) の advisory と [Debian security tracker](https://security-tracker.debian.org/tracker/) を照合する。新しい版・深刻度・CVE は別途評価する。
+評価日: 2026-11-06 JST（監査実行日 2026-11-05 UTC）、2026-11-20 再評価（CI run 44761714650）、2026-12-16 再評価（CI run [49849028223](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49849028223)、amd64 / arm64）。対象は [監査記録](container-audit.json) と [厳密な baseline](../security/container-baseline.json) にある導入版のみ。全指摘の Debian 修正版は当該 Trivy DB で未提供。これは無影響の証拠ではない。CVE 別の公式情報は [残件一覧](security-follow-up.md) の advisory と [Debian security tracker](https://security-tracker.debian.org/tracker/) を照合する。新しい版・深刻度・CVE は別途評価する。
 
 以下は Dockerfile の導入パッケージ、[Debian のパッケージ内容](https://packages.debian.org/trixie/)、開発コンテナの起動方法に基づくパッケージ単位の評価。各 baseline entry の `reason` にもパッケージ別の内容を記録した。全 CVE の悪用可否を動的検証したという意味ではない。
 
@@ -18,10 +18,17 @@
 | libacl1 | [ACL ライブラリ](https://packages.debian.org/trixie/amd64/libacl1/filelist) | ファイル操作ツールから権限メタデータを処理し得る。不明なファイルシステム/権限設定の取り込みを避ける |
 | libsystemd0、libudev1 | [systemd client](https://packages.debian.org/trixie/amd64/libsystemd0/filelist)、[udev client](https://packages.debian.org/trixie/amd64/libudev1/filelist) | コンテナは systemd/udev daemon ではなく開発プロセスを起動するが、共有ライブラリ API は利用可能。追加デバイス公開や privileged mode を避ける。daemon 不在をライブラリ無影響の根拠にしない |
 | libtinfo6、ncurses-base、ncurses-bin | [ncurses](https://packages.debian.org/trixie/amd64/ncurses-bin/filelist) の端末機能 | 対話操作の端末制御や terminfo が入力になる。未知の端末定義を読み込まない。対話用途に限定しても影響がゼロとはしない |
+| openssh-client（2026-12-16 追加。Issue #20） | [内容](https://packages.debian.org/trixie/openssh-client)。Git の SSH 接続用。github.com のホスト鍵は `/etc/ssh/ssh_known_hosts` に固定し、`/etc/gitconfig` が github.com の SSH の URL を既定で HTTPS に読み替える | Critical 1 件（CVE-2026-60002、ホスト鍵の再交換時の use-after-free）を含む 6 件。sshd の CVE も Debian がソースパッケージ単位で追跡するためこのパッケージに付くが、sshd は導入していない。クライアント側の不具合は、悪意のある、または乗っ取られたサーバーへ接続したときに到達する。接続先は信頼するホストに限る。github.com 以外の初回接続は鍵を確認してから受け入れる |
+| curl、libcurl4t64（2026-12-16 追加。Issue #20） | [curl](https://packages.debian.org/trixie/curl)、[libcurl4t64](https://packages.debian.org/trixie/libcurl4t64)。対話用の HTTP クライアント | CVE は libcurl3t64-gnutls と同じ 2 件（SFTP/SCP のホスト検証、接続の再利用）。開発者が指定した URL にだけ接続する。信頼しないホストに使わず、取得したスクリプトをそのままシェルに渡さない |
+| dpkg、dpkg-dev、libdpkg-perl（2026-12-16 に CVE 追加） | [dpkg-dev](https://packages.debian.org/trixie/dpkg-dev)。build-essential の依存 | CVE-2026-91094 は細工した quilt 形式のソースパッケージの展開時の symlink 追跡。このイメージでソースパッケージは扱わない。`dpkg-source` で信頼しないパッケージを展開しない |
+| libicu76、libkrb5-3、libgssapi-krb5-2（2026-12-16 に Live Share 用として明示的に導入） | Live Share のエージェントの前提ライブラリ。krb5 系は従来も git の依存として入っていた | 2026-12-16 の再評価時のスキャンでは High/Critical なし（11-20 の krb5 の 14 CVE は Debian 13.8 の更新で解消）。同日 21:17 UTC の CI run 49907147142 で krb5 の CVE-2026-137717（High、KDC のスタック枯渇による DoS、修正版なし）が libgssapi-krb5-2・libk5crypto3・libkrb5-3・libkrb5support0 に新規で検出された。KDC は動かさず Kerberos も未設定だが、HTTPS remote が GSSAPI/SPNEGO を提示するとライブラリに到達し得るため無影響とはしない。信頼する HTTPS remote に限定する。2026-12-17 にメンテナーが承認し baseline に追加（期限 2026-12-30） |
+| gh（2026-12-16 追加。Issue #20） | GitHub CLI 2.107.0 を公式のソース（タグとコミットを照合）から golang.org/x/net v0.64.0 でビルドした Go バイナリ | 公開バイナリの x/net v0.63.0 にある High 2 件（v0.64.0 で修正）を避けるため。2026-12-16 のスキャンで High/Critical なし。gh の次のリリースが x/net ≥ v0.64.0 を含んだら公式 apt リポジトリに戻す（[保守記録](maintenance.md)） |
 | libperl5.40、perl、perl-base、perl-modules-5.40 | [Perl 内容](https://packages.debian.org/trixie/amd64/perl/filelist)。開発ツールや hooks から使用可能 | スクリプト/Repository hooks を実行すると interpreter に到達する。信頼しない hooks を実行しない。未使用の保証はしない |
 
-担当・追跡 Issue・期限（2026-11-12 から再評価により 2026-12-04 に更新）は [残件一覧](security-follow-up.md) を保持する。期限はゲートで当日 UTC 00:00（JST 09:00）から有効。正式な更新は [CI 方針](ci-security-policy.md) の人による再評価を必須とし、週次の自動延長は行わない。
+担当・追跡 Issue・期限（2026-11-12 → 2026-12-04 → 2026-12-16 の再評価で 2026-12-30、2026-12-17 に承認）は [残件一覧](security-follow-up.md) を保持する。期限はゲートで当日 UTC 00:00（JST 09:00）から有効。正式な更新は [CI 方針](ci-security-policy.md) の人による再評価を必須とし、週次の自動延長は行わない。
 
 実物確認: `ruby-issue10-lean` 内の `dpkg-query -W` で Git が libcurl3t64-gnutls/libexpat1/zlib1g/perl に依存し、build-essential → libc6-dev → linux-libc-dev の依存関係を確認した。`dpkg -L linux-libc-dev` の内容は `/usr/include/` 配下のヘッダであり、プロセスの UID は1000だった。これは各 CVE の悪用実験を行ったという意味ではない。
 
 2026-11-20 の確認: CVE が追加されたパッケージの依存関係・ファイル一覧・`ldd` は、同じ Debian 版（git 1:2.47.3-0+deb13u1、libcurl3t64-gnutls 8.14.1-2+deb13u7、krb5 1.21.3-5+deb13u1）を含む `ruby:4.0.10-trixie` で確認した。作業環境から deb.debian.org に到達できず Dev Container イメージ自体はローカルでビルドしていない。イメージ内容の一次証拠は CI のビルドと Trivy 結果である。
+
+2026-12-16 の確認: Dev Container イメージ（apt 段を含む）は作業環境から deb.debian.org に到達できないため、CI（amd64 は ubuntu-latest、arm64 は ubuntu-24.04-arm）でビルドとスキャンを行った。両アーキテクチャの検出（CVE・パッケージ・導入版・深刻度・Debian の状態）は完全に一致した。gh のビルド段（golang イメージ）は作業環境でも実行し、x/net 以外の依存が変わらないこと（`go.mod` の差分 1 行）を確認した。

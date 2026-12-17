@@ -1,0 +1,10 @@
+# Check out every text file with LF, whatever core.autocrlf says (Windows included).
+# Add a CRLF exception here only for files that need it, e.g. "*.bat text eol=crlf".
+* text=auto eol=lf
+
+# Binary files: never convert or diff as text.
+*.gpg binary
+*.png binary
+*.gif binary
+*.ttf binary
+*.gz binary
