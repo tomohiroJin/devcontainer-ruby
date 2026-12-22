@@ -1,6 +1,6 @@
 # 未解消のコンテナ監査指摘
 
-## 2026-12-22 の再評価（現行、**承認待ち**）
+## 2026-12-22 の再評価（現行、2026-12-23 承認）
 
 **きっかけ**: baseline の期限 **2026-12-30** が近づいたため、期限前に再評価した。同時に gh を GitHub の apt リポジトリからの導入に戻した（[保守記録](maintenance.md#2026-12-22-gh-を-apt-リポジトリに戻す)）。
 
@@ -17,18 +17,18 @@
 
 **修正で減らせたもの**: 上記の sudo のほか、`apt-get upgrade` で libc6 / libc-bin（2.41-12+deb13u5 → deb13u6）、OpenSSL（3.5.9 → 3.5.10）、libzstd1、passwd / login.defs が更新された。修正版のある指摘はないため、イメージの digest の更新で解消できる指摘もない。Docker Hub の `4.0.10-slim-trixie` には 2026-12-19 更新の新しい digest があるが、この PR では変更していない（Dependabot の更新で扱う）。
 
-**新規（承認待ち）: 20 entry（14 CVE、すべて High、修正版なし、Debian の状態は `affected`、amd64 / arm64 共通）**。導入版の変更による entry はない。
+**新規: 20 entry（14 CVE、すべて High、修正版なし、Debian の状態は `affected`、amd64 / arm64 共通）**。導入版の変更による entry はない。
 
 - glibc の [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838)（libc-bin、libc-dev-bin、libc6、libc6-dev 2.41-12+deb13u6。4 entry）。文字コード変換の処理のバッファオーバーフロー（Trivy の title）。C ライブラリで削除できない。
 - krb5 の [CVE-2026-144713](https://security-tracker.debian.org/tracker/CVE-2026-144713)（libgssapi-krb5-2、libk5crypto3、libkrb5-3、libkrb5support0 1.21.3-5+deb13u2。4 entry）。auth_to_local の principal の照合の不備（Trivy の title）。
 - libsqlite3-0 3.46.1-7+deb13u2 の [CVE-2026-154739](https://security-tracker.debian.org/tracker/CVE-2026-154739)、[CVE-2026-154740](https://security-tracker.debian.org/tracker/CVE-2026-154740)（2 entry。FTS5 のヒープオーバーフロー）。
 - linux-libc-dev 6.12.122-1 の 10 CVE（10 entry）: CVE-2026-145989、CVE-2026-146023、CVE-2026-146025、CVE-2026-146101、CVE-2026-146115、CVE-2026-146151、CVE-2026-146163、CVE-2026-146167、CVE-2026-146212、CVE-2026-146214。ビルド用の UAPI ヘッダで、カーネル本体はホスト側。
 
-**継続（承認待ちの期限更新）: 103 entry（53 CVE）**。識別子・導入版・深刻度・アーキテクチャは前回の承認時と同じ。各 entry の `reason` に今回の run での再確認を追記した。Critical は linux-libc-dev の CVE-2026-143060 と openssh-client の CVE-2026-60002 の 2 件。
+**継続（期限更新）: 103 entry（53 CVE）**。識別子・導入版・深刻度・アーキテクチャは前回の承認時と同じ。各 entry の `reason` に今回の run での再確認を追記した。Critical は linux-libc-dev の CVE-2026-143060 と openssh-client の CVE-2026-60002 の 2 件。
 
-**結果**: baseline は **123 entry（High 121、Critical 2、67 CVE）**。提案する期限は **2027-01-05**（再評価日 2026-12-22 から 2 週間、従来と同じ間隔）。
+**結果**: baseline は **123 entry（High 121、Critical 2、67 CVE）**。期限は **2027-01-05**（再評価日 2026-12-22 から 2 週間、従来と同じ間隔）。
 
-**メンテナーの承認が必要なもの**（baseline の `approval` は `PENDING`）: 新規 20 entry（上記 14 CVE）、継続 103 entry の期限更新、期限 2027-01-05。前回の承認（2026-12-17、期限 2026-12-30）は下の履歴に残している。ゲートは `approval` 欄を読まないため、承認前にマージすると未承認の baseline でゲートが通る。
+**2026-12-23（JST）にメンテナー（tomohiroJin）が PR #22 のレビューで承認した。** 対象は新規 20 entry（上記 14 CVE）、継続 103 entry の期限更新、期限 2027-01-05 で、baseline の `approval` に記録した。前回の承認（2026-12-17、期限 2026-12-30）は下の履歴に残している。ゲートは `approval` 欄を読まないため、承認の記録は baseline とこの文書で管理する。
 
 露出の評価は [露出評価](security-exposure.md)（glibc を追加、krb5・SQLite を更新）。Debian Security Tracker の Web ページはこの作業環境から到達できず、直接は照合していない。Debian の状態は CI の Trivy DB のもの。
 
@@ -89,20 +89,20 @@
 | [CVE-2026-142930](https://security-tracker.debian.org/tracker/CVE-2026-142930) | linux-libc-dev | High | 継続 | affected | kernel: kernel: Use-after-free via stale pointer access in ath12k Wi-Fi driver |
 | [CVE-2026-143060](https://security-tracker.debian.org/tracker/CVE-2026-143060) | linux-libc-dev | Critical | 継続 | affected | kernel: kernel: ksmbd: Unauthorized file access via improper access control evaluation |
 | [CVE-2026-143400](https://security-tracker.debian.org/tracker/CVE-2026-143400) | linux-libc-dev | High | 継続 | affected | kernel: kernel: Privilege escalation via unchecked RX buffer length in virtio_net |
-| [CVE-2026-144713](https://security-tracker.debian.org/tracker/CVE-2026-144713) | libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0 | High | 新規（12-22、承認待ち） | affected | krb5: krb5: Unauthorized access via improper auth_to_local principal matching |
-| [CVE-2026-145989](https://security-tracker.debian.org/tracker/CVE-2026-145989) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Data loss via improper writeback error handling in SMB client |
-| [CVE-2026-146023](https://security-tracker.debian.org/tracker/CVE-2026-146023) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via IPv6 route garbage collection lock contention |
-| [CVE-2026-146025](https://security-tracker.debian.org/tracker/CVE-2026-146025) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via invalid locking context in iSCSI target timeout handling |
-| [CVE-2026-146101](https://security-tracker.debian.org/tracker/CVE-2026-146101) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: netfilter: Denial of Service via unbounded conntrack master chain depth |
-| [CVE-2026-146115](https://security-tracker.debian.org/tracker/CVE-2026-146115) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via race condition in xfrm device state flush |
-| [CVE-2026-146151](https://security-tracker.debian.org/tracker/CVE-2026-146151) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via use-after-free in XFRM state migration rollback |
-| [CVE-2026-146163](https://security-tracker.debian.org/tracker/CVE-2026-146163) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via use-after-free in Multipath TCP subflow context |
-| [CVE-2026-146167](https://security-tracker.debian.org/tracker/CVE-2026-146167) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via improper socket validation during timewait purge |
-| [CVE-2026-146212](https://security-tracker.debian.org/tracker/CVE-2026-146212) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via oversized NVMe zone append commands |
-| [CVE-2026-146214](https://security-tracker.debian.org/tracker/CVE-2026-146214) | linux-libc-dev | High | 新規（12-22、承認待ち） | affected | kernel: kernel: Denial of Service via missing hostport validation in NVMe-oFC target |
-| [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838) | libc-bin, libc-dev-bin, libc6, libc6-dev | High | 新規（12-22、承認待ち） | affected | glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines |
-| [CVE-2026-154739](https://security-tracker.debian.org/tracker/CVE-2026-154739) | libsqlite3-0 | High | 新規（12-22、承認待ち） | affected | sqlite: SQLite: Arbitrary code execution via heap buffer overflow in FTS5 NEAR queries |
-| [CVE-2026-154740](https://security-tracker.debian.org/tracker/CVE-2026-154740) | libsqlite3-0 | High | 新規（12-22、承認待ち） | affected | sqlite: sqlite: Arbitrary code execution via heap buffer overflow in FTS5 |
+| [CVE-2026-144713](https://security-tracker.debian.org/tracker/CVE-2026-144713) | libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0 | High | 新規（12-22） | affected | krb5: krb5: Unauthorized access via improper auth_to_local principal matching |
+| [CVE-2026-145989](https://security-tracker.debian.org/tracker/CVE-2026-145989) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Data loss via improper writeback error handling in SMB client |
+| [CVE-2026-146023](https://security-tracker.debian.org/tracker/CVE-2026-146023) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via IPv6 route garbage collection lock contention |
+| [CVE-2026-146025](https://security-tracker.debian.org/tracker/CVE-2026-146025) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via invalid locking context in iSCSI target timeout handling |
+| [CVE-2026-146101](https://security-tracker.debian.org/tracker/CVE-2026-146101) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: netfilter: Denial of Service via unbounded conntrack master chain depth |
+| [CVE-2026-146115](https://security-tracker.debian.org/tracker/CVE-2026-146115) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via race condition in xfrm device state flush |
+| [CVE-2026-146151](https://security-tracker.debian.org/tracker/CVE-2026-146151) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via use-after-free in XFRM state migration rollback |
+| [CVE-2026-146163](https://security-tracker.debian.org/tracker/CVE-2026-146163) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via use-after-free in Multipath TCP subflow context |
+| [CVE-2026-146167](https://security-tracker.debian.org/tracker/CVE-2026-146167) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via improper socket validation during timewait purge |
+| [CVE-2026-146212](https://security-tracker.debian.org/tracker/CVE-2026-146212) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via oversized NVMe zone append commands |
+| [CVE-2026-146214](https://security-tracker.debian.org/tracker/CVE-2026-146214) | linux-libc-dev | High | 新規（12-22） | affected | kernel: kernel: Denial of Service via missing hostport validation in NVMe-oFC target |
+| [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838) | libc-bin, libc-dev-bin, libc6, libc6-dev | High | 新規（12-22） | affected | glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines |
+| [CVE-2026-154739](https://security-tracker.debian.org/tracker/CVE-2026-154739) | libsqlite3-0 | High | 新規（12-22） | affected | sqlite: SQLite: Arbitrary code execution via heap buffer overflow in FTS5 NEAR queries |
+| [CVE-2026-154740](https://security-tracker.debian.org/tracker/CVE-2026-154740) | libsqlite3-0 | High | 新規（12-22） | affected | sqlite: sqlite: Arbitrary code execution via heap buffer overflow in FTS5 |
 
 ## 2026-12-16 の再評価（履歴、2026-12-17 承認）
 
