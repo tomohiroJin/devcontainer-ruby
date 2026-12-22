@@ -166,3 +166,4 @@ Issue #20。調査日 2026-12-22。
 - **版の確認**: CI は特定の版に固定せず、導入された gh のパッケージ版が **2.108.0 以上**であること（`dpkg --compare-versions`）を確認する。apt リポジトリの将来の版は Dockerfile では固定しないため、新しい版の Go 依存の指摘は Trivy とゲートで検出する。
 - **Dependabot**: `docker` の設定は `.devcontainer` の Dockerfile 全体（Ruby のベースイメージ）を対象とするもので、golang イメージ専用の設定はなかった。変更していない。
 - 作業環境からは cli.github.com に到達できず、Docker Hub も制限されるため、イメージのビルドとスキャンは CI で行った。結果と baseline の再評価は [残件一覧](security-follow-up.md)。
+- **baseline の再評価（承認待ち）**: 期限 2026-12-30 の前に、この PR の CI run [51062996993](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/51062996993) の両アーキテクチャの検出（High 121 / Critical 2、修正版なし）で再評価した。検出されなくなった 16 entry を削除、新規 20 entry（glibc・krb5・SQLite・linux-libc-dev）を追加し、123 entry、期限 2027-01-05 を提案している。新規分と期限はメンテナーの承認待ち。

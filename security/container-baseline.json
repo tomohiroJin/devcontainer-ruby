@@ -1,11 +1,11 @@
 {
   "owner": "Repository maintainer",
   "tracking_issue": "https://github.com/tomohiroJin/devcontainer-ruby/issues/20",
-  "review_due": "2026-12-30",
-  "reviewed_on": "2026-12-16",
-  "source": "Findings list ('List High and Critical findings' step) of https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49849028223, jobs container-security (amd64) and (arm64); artifacts ruby-container-audit-amd64/-arm64",
-  "approval": "APPROVED by tomohiroJin (repository maintainer) on 2026-12-17 (JST) in the review of PR #21: accepted all 115 unfixed entries (High 112, Critical 3; amd64 and arm64) and the 2026-12-30 due date. On 2026-12-17 (JST) the maintainer additionally approved, in the same review, the 4 entries of CVE-2026-137717 (krb5, High; amd64 and arm64) first reported in CI run 49907147142, with the same due date: 119 entries in total (High 116, Critical 3). The gate does not read this field; any new, changed, fixable, expired or other-architecture finding still blocks.",
-  "updated_on": "2026-12-17",
+  "review_due": "2027-01-05",
+  "reviewed_on": "2026-12-22",
+  "source": "Findings list ('List High and Critical findings' step) of https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/51062996993, jobs container-security (amd64) and (arm64); artifacts ruby-container-audit-amd64/-arm64",
+  "approval": "PENDING: not approved yet. Proposed in PR #22 on 2026-12-22 for the maintainer's review: (1) 20 new entries, all High, amd64 and arm64, no FixedVersion, Debian status affected: CVE-2026-146838 (glibc; libc-bin, libc-dev-bin, libc6, libc6-dev 2.41-12+deb13u6), CVE-2026-144713 (krb5; libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0 1.21.3-5+deb13u2), CVE-2026-154739 and CVE-2026-154740 (libsqlite3-0 3.46.1-7+deb13u2), and 10 CVEs of linux-libc-dev 6.12.122-1 (CVE-2026-145989, CVE-2026-146023, CVE-2026-146025, CVE-2026-146101, CVE-2026-146115, CVE-2026-146151, CVE-2026-146163, CVE-2026-146167, CVE-2026-146212, CVE-2026-146214); (2) renewal of the 103 continuing entries (unchanged identity, version, severity and architectures); (3) review_due 2027-01-05 in place of 2026-12-30. No entry changed version. 16 entries no longer detected on either architecture were removed (narrowing only, no approval needed): 15 linux-libc-dev 6.12.122-1 entries including Critical CVE-2026-145924, and sudo CVE-2026-150135 (sudo upgraded to 1.9.16p2-3+deb13u8). Result: 123 entries (High 121, Critical 2). Previous approval (history): tomohiroJin on 2026-12-17 (JST) in PR #21 approved 115 entries plus the 4 CVE-2026-137717 entries (119; High 116, Critical 3) with due date 2026-12-30; see docs/security-follow-up.md. The gate does not read this field; any new, changed, fixable, expired or other-architecture finding still blocks.",
+  "updated_on": "2026-12-22",
   "findings": [
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -19,7 +19,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -33,7 +33,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -47,7 +47,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -61,7 +61,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). bsdutils is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/bsdutils. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-12064",
@@ -75,7 +75,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). curl command-line client, added for everyday use (issue #20). It talks to whatever URL a developer passes; use it only against trusted hosts and do not pipe downloaded scripts into a shell. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/curl. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). curl command-line client, added for everyday use (issue #20). It talks to whatever URL a developer passes; use it only against trusted hosts and do not pipe downloaded scripts into a shell. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/curl. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-8458",
@@ -89,7 +89,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). curl command-line client, added for everyday use (issue #20). It talks to whatever URL a developer passes; use it only against trusted hosts and do not pipe downloaded scripts into a shell. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/curl. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). curl command-line client, added for everyday use (issue #20). It talks to whatever URL a developer passes; use it only against trusted hosts and do not pipe downloaded scripts into a shell. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/curl. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-91094",
@@ -103,7 +103,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Debian package manager, part of the base system. The CVE concerns unpacking crafted source (quilt) packages; this image does not build or unpack third-party source packages. Do not run dpkg-source on untrusted packages. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/dpkg. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Debian package manager, part of the base system. The CVE concerns unpacking crafted source (quilt) packages; this image does not build or unpack third-party source packages. Do not run dpkg-source on untrusted packages. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/dpkg. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-91094",
@@ -117,7 +117,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Debian packaging tools pulled in by build-essential (needed for native gem extensions). The CVE concerns unpacking crafted source (quilt) packages with dpkg-source; do not unpack untrusted source packages. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/dpkg-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Debian packaging tools pulled in by build-essential (needed for native gem extensions). The CVE concerns unpacking crafted source (quilt) packages with dpkg-source; do not unpack untrusted source packages. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/dpkg-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-105437",
@@ -131,7 +131,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Git CLI required for development (present since the 2026-11-05 image; CVE newly listed in the Trivy DB); reached when cloning/fetching or running commands against a repository or remote. Use trusted repositories and remotes only; do not run untrusted hooks. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Git CLI required for development (present since the 2026-11-05 image; CVE newly listed in the Trivy DB); reached when cloning/fetching or running commands against a repository or remote. Use trusted repositories and remotes only; do not run untrusted hooks. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-111760",
@@ -145,7 +145,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Git CLI required for development (present since the 2026-11-05 image; CVE newly listed in the Trivy DB); reached when cloning/fetching or running commands against a repository or remote. Use trusted repositories and remotes only; do not run untrusted hooks. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Git CLI required for development (present since the 2026-11-05 image; CVE newly listed in the Trivy DB); reached when cloning/fetching or running commands against a repository or remote. Use trusted repositories and remotes only; do not run untrusted hooks. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-114466",
@@ -159,7 +159,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Git CLI required for development (present since the 2026-11-05 image; CVE newly listed in the Trivy DB); reached when cloning/fetching or running commands against a repository or remote. Use trusted repositories and remotes only; do not run untrusted hooks. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Git CLI required for development (present since the 2026-11-05 image; CVE newly listed in the Trivy DB); reached when cloning/fetching or running commands against a repository or remote. Use trusted repositories and remotes only; do not run untrusted hooks. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-105437",
@@ -173,7 +173,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Documentation-only package (man pages; no executable files in dpkg -L). The CVE is attributed to the git source package; the executable exposure is tracked on git. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git-man. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Documentation-only package (man pages; no executable files in dpkg -L). The CVE is attributed to the git source package; the executable exposure is tracked on git. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git-man. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-111760",
@@ -187,7 +187,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Documentation-only package (man pages; no executable files in dpkg -L). The CVE is attributed to the git source package; the executable exposure is tracked on git. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git-man. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Documentation-only package (man pages; no executable files in dpkg -L). The CVE is attributed to the git source package; the executable exposure is tracked on git. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git-man. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-114466",
@@ -201,7 +201,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Documentation-only package (man pages; no executable files in dpkg -L). The CVE is attributed to the git source package; the executable exposure is tracked on git. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git-man. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Documentation-only package (man pages; no executable files in dpkg -L). The CVE is attributed to the git source package; the executable exposure is tracked on git. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/git-man. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-54369",
@@ -215,7 +215,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Filesystem ACL support library available to native tools. Workspace metadata and tool inputs remain exposure surfaces; avoid untrusted filesystems and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libacl1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Filesystem ACL support library available to native tools. Workspace metadata and tool inputs remain exposure surfaces; avoid untrusted filesystems and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libacl1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -229,7 +229,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -243,7 +243,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -257,7 +257,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -271,7 +271,63 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libblkid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libblkid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-146838",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines. libc-bin is glibc utilities (iconv, locale, ldconfig, getent); it is part of the base system and cannot be removed. Going by the Trivy title, the flaw is in glibc's character-set conversion routines, which programs using iconv(3) (the iconv command, git's re-encoding of commit messages, native extensions) can reach when converting text from the workspace or remote data. No claim of unreachability is made; avoid converting untrusted input into unusual character sets. Installed with apt-get upgrade from 2.41-12+deb13u5 (base image) to 2.41-12+deb13u6. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libc-bin. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-146838",
+      "PkgName": "libc-dev-bin",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines. libc-dev-bin is glibc development utilities, a build-essential dependency; it is part of the base system and cannot be removed. Going by the Trivy title, the flaw is in glibc's character-set conversion routines, which programs using iconv(3) (the iconv command, git's re-encoding of commit messages, native extensions) can reach when converting text from the workspace or remote data. No claim of unreachability is made; avoid converting untrusted input into unusual character sets. Installed with apt-get upgrade from 2.41-12+deb13u5 (base image) to 2.41-12+deb13u6. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libc-dev-bin. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-146838",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines. libc6 is the GNU C library used by every process in the image; it is part of the base system and cannot be removed. Going by the Trivy title, the flaw is in glibc's character-set conversion routines, which programs using iconv(3) (the iconv command, git's re-encoding of commit messages, native extensions) can reach when converting text from the workspace or remote data. No claim of unreachability is made; avoid converting untrusted input into unusual character sets. Installed with apt-get upgrade from 2.41-12+deb13u5 (base image) to 2.41-12+deb13u6. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libc6. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-146838",
+      "PkgName": "libc6-dev",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines. libc6-dev is glibc headers and static parts, a build-essential dependency for native gem builds; it is part of the base system and cannot be removed. Going by the Trivy title, the flaw is in glibc's character-set conversion routines, which programs using iconv(3) (the iconv command, git's re-encoding of commit messages, native extensions) can reach when converting text from the workspace or remote data. No claim of unreachability is made; avoid converting untrusted input into unusual character sets. Installed with apt-get upgrade from 2.41-12+deb13u5 (base image) to 2.41-12+deb13u6. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libc6-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-12064",
@@ -285,7 +341,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Network client library used by Git HTTPS. Untrusted remote responses may reach it; restrict repositories/remotes to trusted sources while awaiting vendor fixes. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl3t64-gnutls. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Network client library used by Git HTTPS. Untrusted remote responses may reach it; restrict repositories/remotes to trusted sources while awaiting vendor fixes. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl3t64-gnutls. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-8458",
@@ -299,7 +355,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Network client library used by Git HTTPS. Untrusted remote responses may reach it; restrict repositories/remotes to trusted sources while awaiting vendor fixes. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl3t64-gnutls. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Network client library used by Git HTTPS. Untrusted remote responses may reach it; restrict repositories/remotes to trusted sources while awaiting vendor fixes. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl3t64-gnutls. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-12064",
@@ -313,7 +369,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSL build of libcurl, pulled in by the curl command (issue #20). Untrusted remote responses can reach it; restrict use to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl4t64. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSL build of libcurl, pulled in by the curl command (issue #20). Untrusted remote responses can reach it; restrict use to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl4t64. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-8458",
@@ -327,7 +383,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSL build of libcurl, pulled in by the curl command (issue #20). Untrusted remote responses can reach it; restrict use to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl4t64. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSL build of libcurl, pulled in by the curl command (issue #20). Untrusted remote responses can reach it; restrict use to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libcurl4t64. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-91094",
@@ -341,7 +397,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Perl modules of dpkg-dev, pulled in by build-essential. Same CVE and limits as dpkg-dev: do not unpack untrusted source packages. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libdpkg-perl. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Perl modules of dpkg-dev, pulled in by build-essential. Same CVE and limits as dpkg-dev: do not unpack untrusted source packages. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libdpkg-perl. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-113351",
@@ -355,7 +411,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-115506",
@@ -369,7 +425,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-117610",
@@ -383,7 +439,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-118370",
@@ -397,7 +453,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-137992",
@@ -411,7 +467,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Native XML parser library. Malicious XML may reach native consumers; absence of an XML service does not prove this library is unreachable. Avoid processing untrusted XML. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libexpat1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -425,7 +481,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -439,7 +495,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -453,7 +509,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -467,7 +523,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). liblastlog2-2 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/liblastlog2-2. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -481,7 +537,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -495,7 +551,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -509,7 +565,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -523,7 +579,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libmount1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libmount1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-9538",
@@ -537,7 +593,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). libperl5.40 supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libperl5.40. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). libperl5.40 supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libperl5.40. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status fix_deferred. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -551,7 +607,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -565,7 +621,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -579,7 +635,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -593,7 +649,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libsmartcols1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsmartcols1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-119373",
@@ -607,7 +663,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-119374",
@@ -621,7 +677,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-119379",
@@ -635,7 +691,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-119586",
@@ -649,7 +705,35 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). SQLite library, not a configured database server. A native consumer can still open untrusted databases, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-154739",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.46.1-7+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: sqlite: SQLite: Arbitrary code execution via heap buffer overflow in FTS5 NEAR queries. SQLite library, not a configured database server. A native consumer can still open untrusted databases or run FTS5 queries on them, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-154740",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.46.1-7+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: sqlite: sqlite: Arbitrary code execution via heap buffer overflow in FTS5. SQLite library, not a configured database server. A native consumer can still open untrusted databases or run FTS5 queries on them, so avoid untrusted database files; do not infer zero exposure from no application server. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsqlite3-0. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-16742",
@@ -663,7 +747,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Systemd client library; this image starts a development shell, not systemd as PID 1. Library APIs remain callable by processes, so lack of a daemon does not eliminate library exposure. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsystemd0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Systemd client library; this image starts a development shell, not systemd as PID 1. Library APIs remain callable by processes, so lack of a daemon does not eliminate library exposure. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libsystemd0. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2025-69720",
@@ -677,7 +761,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libtinfo6 supports terminal capabilities and interactive tools. Terminal control sequences and terminfo inputs remain possible inputs; use trusted terminal definitions and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libtinfo6. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libtinfo6 supports terminal capabilities and interactive tools. Terminal control sequences and terminfo inputs remain possible inputs; use trusted terminal definitions and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libtinfo6. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-16742",
@@ -691,7 +775,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Device enumeration client library, not a udev daemon. Containers still see allowed host devices; avoid extra device mounts/privileged mode and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libudev1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Device enumeration client library, not a udev daemon. Containers still see allowed host devices; avoid extra device mounts/privileged mode and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libudev1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -705,7 +789,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -719,7 +803,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -733,7 +817,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -747,7 +831,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). libuuid1 is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libuuid1. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2013-7445",
@@ -761,7 +845,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2019-19449",
@@ -775,7 +859,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2019-19814",
@@ -789,7 +873,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2021-3847",
@@ -803,7 +887,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2021-3864",
@@ -817,7 +901,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2024-21803",
@@ -831,7 +915,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2024-58015",
@@ -845,7 +929,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-0004",
@@ -859,7 +943,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-139082",
@@ -873,7 +957,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-139120",
@@ -887,7 +971,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-139706",
@@ -901,7 +985,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-139738",
@@ -915,7 +999,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-139795",
@@ -929,7 +1013,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-142930",
@@ -943,7 +1027,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-143060",
@@ -957,63 +1041,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-143188",
-      "PkgName": "linux-libc-dev",
-      "InstalledVersion": "6.12.122-1",
-      "Severity": "HIGH",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-143230",
-      "PkgName": "linux-libc-dev",
-      "InstalledVersion": "6.12.122-1",
-      "Severity": "HIGH",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-143240",
-      "PkgName": "linux-libc-dev",
-      "InstalledVersion": "6.12.122-1",
-      "Severity": "HIGH",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-143286",
-      "PkgName": "linux-libc-dev",
-      "InstalledVersion": "6.12.122-1",
-      "Severity": "HIGH",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-143400",
@@ -1027,10 +1055,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143470",
+      "VulnerabilityID": "CVE-2026-145989",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1041,10 +1069,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Data loss via improper writeback error handling in SMB client. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143471",
+      "VulnerabilityID": "CVE-2026-146023",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1055,10 +1083,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via IPv6 route garbage collection lock contention. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143483",
+      "VulnerabilityID": "CVE-2026-146025",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1069,10 +1097,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via invalid locking context in iSCSI target timeout handling. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143506",
+      "VulnerabilityID": "CVE-2026-146101",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1083,10 +1111,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: netfilter: Denial of Service via unbounded conntrack master chain depth. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143579",
+      "VulnerabilityID": "CVE-2026-146115",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1097,10 +1125,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via race condition in xfrm device state flush. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143633",
+      "VulnerabilityID": "CVE-2026-146151",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1111,10 +1139,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via use-after-free in XFRM state migration rollback. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143661",
+      "VulnerabilityID": "CVE-2026-146163",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1125,10 +1153,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via use-after-free in Multipath TCP subflow context. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-143763",
+      "VulnerabilityID": "CVE-2026-146167",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1139,24 +1167,10 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via improper socket validation during timewait purge. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
-      "VulnerabilityID": "CVE-2026-145924",
-      "PkgName": "linux-libc-dev",
-      "InstalledVersion": "6.12.122-1",
-      "Severity": "CRITICAL",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-145925",
+      "VulnerabilityID": "CVE-2026-146212",
       "PkgName": "linux-libc-dev",
       "InstalledVersion": "6.12.122-1",
       "Severity": "HIGH",
@@ -1167,7 +1181,21 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via oversized NVMe zone append commands. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-146214",
+      "PkgName": "linux-libc-dev",
+      "InstalledVersion": "6.12.122-1",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: kernel: kernel: Denial of Service via missing hostport validation in NVMe-oFC target. Build-time Linux UAPI headers (a build-essential dependency), not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit and is fixed by updating the host. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-23102",
@@ -1181,7 +1209,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-31568",
@@ -1195,7 +1223,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-46279",
@@ -1209,7 +1237,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-72042",
@@ -1223,7 +1251,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-89675",
@@ -1237,7 +1265,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-90315",
@@ -1251,7 +1279,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-98118",
@@ -1265,21 +1293,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-98364",
-      "PkgName": "linux-libc-dev",
-      "InstalledVersion": "6.12.122-1",
-      "Severity": "HIGH",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Build-time Linux UAPI headers, not a bundled or running kernel. Headers can influence newly compiled programs, so kernel CVEs still require applicability review; the host kernel is outside this image audit. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/linux-libc-dev. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -1293,7 +1307,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -1307,7 +1321,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -1321,7 +1335,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -1335,7 +1349,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). login is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/login. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -1349,7 +1363,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -1363,7 +1377,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -1377,7 +1391,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -1391,7 +1405,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). mount is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/mount. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2025-69720",
@@ -1405,7 +1419,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). ncurses-base supports terminal capabilities and interactive tools. Terminal control sequences and terminfo inputs remain possible inputs; use trusted terminal definitions and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/ncurses-base. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). ncurses-base supports terminal capabilities and interactive tools. Terminal control sequences and terminfo inputs remain possible inputs; use trusted terminal definitions and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/ncurses-base. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2025-69720",
@@ -1419,7 +1433,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). ncurses-bin supports terminal capabilities and interactive tools. Terminal control sequences and terminfo inputs remain possible inputs; use trusted terminal definitions and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/ncurses-bin. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). ncurses-bin supports terminal capabilities and interactive tools. Terminal control sequences and terminfo inputs remain possible inputs; use trusted terminal definitions and retain the finding. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/ncurses-bin. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-106553",
@@ -1433,7 +1447,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-106555",
@@ -1447,7 +1461,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-106583",
@@ -1461,7 +1475,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-59999",
@@ -1475,7 +1489,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-60000",
@@ -1489,7 +1503,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-60002",
@@ -1503,7 +1517,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). OpenSSH client, added so that Git over SSH works (issue #20); github.com host keys are pinned in /etc/ssh/ssh_known_hosts and /etc/gitconfig rewrites github.com SSH URLs to HTTPS by default. Server-side CVEs (sshd) are listed against this binary package because Debian tracks them per source package; no sshd is installed. Client-side issues are reached only when connecting to a malicious or compromised server; connect only to trusted hosts. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/openssh-client. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-9538",
@@ -1517,7 +1531,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). perl supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/perl. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). perl supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/perl. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status fix_deferred. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-9538",
@@ -1531,7 +1545,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). perl-base supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/perl-base. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). perl-base supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/perl-base. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status fix_deferred. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-9538",
@@ -1545,21 +1559,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). perl-modules-5.40 supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/perl-modules-5.40. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
-    },
-    {
-      "VulnerabilityID": "CVE-2026-150135",
-      "PkgName": "sudo",
-      "InstalledVersion": "1.9.16p2-3+deb13u5",
-      "Severity": "HIGH",
-      "Class": "os-pkgs",
-      "Type": "debian",
-      "kind": "unfixed",
-      "Architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). Developer privilege tool with deliberately configured NOPASSWD root inside the container. Do not treat the vscode/root split as a security boundary or run untrusted projects; host/container escape consequences still require review. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/sudo. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: fix_deferred (Debian postponed the fix). perl-modules-5.40 supplies Perl runtime/components used by development tooling. Executing untrusted scripts or repository hooks can exercise them; do not run untrusted hooks or programs. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/perl-modules-5.40. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status fix_deferred. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -1573,7 +1573,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78408",
@@ -1587,7 +1587,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78409",
@@ -1601,7 +1601,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-78410",
@@ -1615,7 +1615,7 @@
         "amd64",
         "arm64"
       ],
-      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "No vendor FixedVersion in the Trivy 0.77.0 reports of CI run 49849028223 (amd64, arm64; 2026-12-16). Debian status in that report: affected (no fixed version published). util-linux is part of util-linux/login filesystem and session tooling. Development commands can invoke these tools or libraries against workspace metadata; avoid untrusted mounts and additional container capabilities. No claim of unreachability is made. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/util-linux. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-137717",
@@ -1629,7 +1629,21 @@
         "amd64",
         "arm64"
       ],
-      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libgssapi-krb5-2 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libgssapi-krb5-2. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libgssapi-krb5-2 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libgssapi-krb5-2. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-144713",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: krb5: Unauthorized access via improper auth_to_local principal matching. libgssapi-krb5-2 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. auth_to_local mapping is applied when a service accepts Kerberos authentication and maps the principal to a local account; this image installs no such service (sshd is not installed) and Kerberos is not configured, but that is not used as a claim of unreachability: client-side code in the same libraries stays reachable through libcurl when an HTTPS remote offers GSSAPI/SPNEGO. Use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libgssapi-krb5-2. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-137717",
@@ -1643,7 +1657,21 @@
         "amd64",
         "arm64"
       ],
-      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libk5crypto3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libk5crypto3. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libk5crypto3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libk5crypto3. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-144713",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: krb5: Unauthorized access via improper auth_to_local principal matching. libk5crypto3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. auth_to_local mapping is applied when a service accepts Kerberos authentication and maps the principal to a local account; this image installs no such service (sshd is not installed) and Kerberos is not configured, but that is not used as a claim of unreachability: client-side code in the same libraries stays reachable through libcurl when an HTTPS remote offers GSSAPI/SPNEGO. Use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libk5crypto3. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-137717",
@@ -1657,7 +1685,21 @@
         "amd64",
         "arm64"
       ],
-      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libkrb5-3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5-3. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libkrb5-3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5-3. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-144713",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: krb5: Unauthorized access via improper auth_to_local principal matching. libkrb5-3 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. auth_to_local mapping is applied when a service accepts Kerberos authentication and maps the principal to a local account; this image installs no such service (sshd is not installed) and Kerberos is not configured, but that is not used as a claim of unreachability: client-side code in the same libraries stays reachable through libcurl when an HTTPS remote offers GSSAPI/SPNEGO. Use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5-3. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     },
     {
       "VulnerabilityID": "CVE-2026-137717",
@@ -1671,7 +1713,21 @@
         "amd64",
         "arm64"
       ],
-      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libkrb5support0 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5support0. Reassess by 2026-12-30; identity/version/severity/architecture remain exact."
+      "reason": "Added 2026-12-17: first reported by the Trivy DB in CI run 49907147142 (amd64, arm64; 2026-12-16 21:17 UTC), after the 115-entry reassessment. No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: Denial of Service via KDC stack exhaustion. libkrb5support0 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. No KDC runs in this container and Kerberos is not configured, but that is not used as a claim of unreachability: an HTTPS remote offering GSSAPI/SPNEGO can reach the library through libcurl; use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5support0. Reconfirmed in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22): still detected, no vendor FixedVersion, Debian status affected. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-144713",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u2",
+      "Severity": "HIGH",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "kind": "unfixed",
+      "Architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "reason": "Added 2026-12-22 (pending approval): first reported in the Trivy 0.77.0 reports of CI run 51062996993 (amd64, arm64; 2026-12-22). No vendor FixedVersion; Debian status in that report: affected (no fixed version published). Title: krb5: krb5: Unauthorized access via improper auth_to_local principal matching. libkrb5support0 is an MIT Kerberos library reached through git -> libcurl3t64-gnutls -> libgssapi-krb5-2 and required by the VS Code Live Share agent, so it cannot be removed. auth_to_local mapping is applied when a service accepts Kerberos authentication and maps the principal to a local account; this image installs no such service (sshd is not installed) and Kerberos is not configured, but that is not used as a claim of unreachability: client-side code in the same libraries stays reachable through libcurl when an HTTPS remote offers GSSAPI/SPNEGO. Use trusted HTTPS remotes only. Evidence and limits: docs/security-exposure.md; package contents: https://packages.debian.org/trixie/libkrb5support0. Reassess by 2027-01-05; identity/version/severity/architecture remain exact."
     }
   ]
 }
