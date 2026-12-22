@@ -1,32 +1,5 @@
 # syntax=docker/dockerfile:1
 
-# GitHub CLI, built from the source of the official release with one change:
-# golang.org/x/net is raised from v0.63.0 to v0.64.0. The released gh 2.107.0
-# binary (latest on 2026-12-16) contains x/net v0.63.0 with two High findings
-# fixed in v0.64.0 (CVE-2026-97044, CVE-2026-97047). The audit gate blocks any
-# finding that has a fix, and gh's trunk already uses v0.64.0. Once a gh release
-# ships x/net >= v0.64.0, return to GitHub's signed apt repository (see
-# docs/maintenance.md) and drop this stage.
-# The tag is checked against its commit, and go.sum (verified against the Go
-# checksum database) pins every module.
-FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS gh-build
-ARG GH_VERSION=2.107.0
-ARG GH_COMMIT=402901daf95f1035868ff9b3ca73ed4e5a9c9e5c
-ARG GH_XNET_VERSION=v0.64.0
-RUN --mount=type=secret,id=proxy_ca \
-    if [ -f /run/secrets/proxy_ca ]; then export SSL_CERT_FILE=/run/secrets/proxy_ca GIT_SSL_CAINFO=/run/secrets/proxy_ca; fi; \
-    git clone --quiet --depth 1 --branch "v$GH_VERSION" https://github.com/cli/cli /src/gh \
-    && cd /src/gh \
-    && test "$(git rev-parse HEAD)" = "$GH_COMMIT" \
-    && go get "golang.org/x/net@$GH_XNET_VERSION" \
-    && go mod tidy \
-    && test "$(git diff --name-only | tr '\n' ' ')" = "go.mod go.sum " \
-    && CGO_ENABLED=0 go build -trimpath \
-        -ldflags "-s -w -X github.com/cli/cli/v2/internal/build.Version=$GH_VERSION" \
-        -o /out/gh ./cmd/gh \
-    && /out/gh --version \
-    && go version -m /out/gh | grep -Eq "golang.org/x/net[[:space:]]+$GH_XNET_VERSION[[:space:]]"
-
 FROM ruby:4.0.10-slim-trixie@sha256:ccc3afdcf3fdf474e7faea6b82ee071e5744c1c045bbf126cc9ecd407f8ce0df
 
 ARG USERNAME=vscode
@@ -40,17 +13,32 @@ ARG GEM_GID=2000
 ARG BUNDLER_VERSION=4.1.2
 ARG JSON_VERSION=3.3.1
 
+# The GitHub CLI comes from GitHub's own apt repository because Debian's gh is
+# far behind. apt accepts that repository only when it is signed with this key.
+# The key file is committed (source:
+# https://cli.github.com/packages/githubcli-archive-keyring.gpg) and CI checks
+# its SHA-256 against .devcontainer/apt/SHA256SUMS. The package also installs
+# gh's bash completion. (From 2026-12-16 to 2026-12-22 gh was built from source
+# with golang.org/x/net v0.64.0; gh 2.108.0 ships that version, so the build
+# stage was removed. See docs/maintenance.md.)
+COPY --chmod=644 apt/githubcli-archive-keyring.gpg /usr/share/keyrings/githubcli-archive-keyring.gpg
+
 # The slim image has none of the everyday tools. Added here:
 # - build-essential, git, sudo, ca-certificates: native gem builds and the basics.
 # - openssh-client, curl, jq, less, bash-completion: Git over SSH and shell use.
 # - libicu76, libkrb5-3, libgssapi-krb5-2: native libraries of the Live Share
 #   agent that the slim image lacks (OpenSSL, zlib and libstdc++ are already there).
+# - gh: from the repository above, once ca-certificates is installed.
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         build-essential git sudo ca-certificates \
         openssh-client curl jq less bash-completion \
         libicu76 libkrb5-3 libgssapi-krb5-2 \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+        > /etc/apt/sources.list.d/github-cli.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends gh \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid "$USER_GID" "$USERNAME" \
@@ -58,9 +46,6 @@ RUN apt-get update \
     && useradd --uid "$USER_UID" --gid "$USER_GID" --groups "$GEM_GROUP" -m -s /bin/bash "$USERNAME" \
     && echo "$USERNAME ALL=(root) NOPASSWD:ALL" > "/etc/sudoers.d/$USERNAME" \
     && chmod 0440 "/etc/sudoers.d/$USERNAME"
-
-COPY --from=gh-build /out/gh /usr/local/bin/gh
-RUN gh completion -s bash > /usr/share/bash-completion/completions/gh
 
 COPY --chmod=644 shell/gitconfig /etc/gitconfig
 COPY --chmod=644 shell/bashrc /etc/devcontainer/bashrc
