@@ -93,7 +93,7 @@ Dev Container では `BUNDLE_APP_CONFIG` をこのリポジトリの `.bundle` �
 - **HTTPS の認証**: VS Code がホストの認証情報をコンテナに中継します。うまくいかないときは、コンテナで `gh auth login` を実行し、続けて `gh auth setup-git` を実行すると、Git が `gh` の認証を使います。Codespaces では認証情報が最初から用意されています。
 - **SSH でクローンした場合**: `/etc/gitconfig` で、`git@github.com:` の URL を HTTPS に読み替えています。ホストに SSH エージェントがなくても、上の HTTPS の認証で push できます。`.git/config` の URL は書き換えないので、ホスト側は SSH のままです。コンテナでも SSH を使う場合は、ホストで SSH エージェントに鍵を登録したうえで、`export GIT_CONFIG_SYSTEM=/etc/devcontainer/gitconfig-ssh` を設定します。github.com のホスト鍵は `/etc/ssh/ssh_known_hosts` に登録済みです。
 - **既定値**: 日本語のファイル名をそのまま表示（`core.quotepath=false`）、`init.defaultBranch=main`、`diff.algorithm=histogram` など。ホストからコピーされた `~/.gitconfig` とリポジトリの設定が優先されます。
-- **`gh` の導入元**: 現在は公式リリース 2.107.0 のソースから、脆弱性の修正のため golang.org/x/net だけを上げてビルドしています。修正を含む次のリリースが出たら、GitHub の署名付き apt リポジトリからの導入に戻します（理由と手順は [保守記録](docs/maintenance.md#2026-12-16-の再監査と-live-share-のホスト構成)）。
+- **`gh` の導入元**: GitHub の署名付き apt リポジトリです（2.108.0 以上。署名鍵は `.devcontainer/apt/` に固定し、CI が SHA-256 を照合）。2026-12-16 から 2026-12-22 までは、脆弱性の修正のためソースからビルドしていました（経緯は [保守記録](docs/maintenance.md#2026-12-22-gh-を-apt-リポジトリに戻す)）。
 - **シェルの履歴**: 名前付きボリューム（`/commandhistory`）に保存するので、コンテナを作り直しても残ります。エイリアスは `gs`（`git status --short --branch`）、`gd`（`git diff`）、`gl`（`git log` の1行グラフ表示）です。
 - **タイムゾーン**: ホストに環境変数 `TZ` があればその値、なければ `Asia/Tokyo` です。
 
@@ -112,7 +112,7 @@ Dev Container では `BUNDLE_APP_CONFIG` をこのリポジトリの `.bundle` �
 | テスト | RSpec |
 | ドキュメント | RDoc |
 | 共同編集 | Live Share（コンテナに導入済み、参加にはホストの承認が必要） |
-| Git / GitHub | Git、OpenSSH クライアント、GitHub CLI 2.107.0 |
+| Git / GitHub | Git、OpenSSH クライアント、GitHub CLI（GitHub の apt リポジトリ、2.108.0 以上） |
 | CI | GitHub Actions（RuboCop・RSpec を Linux / Windows / macOS で実行、gem 監査、コンテナのビルドと監査を amd64 / arm64 で実行） |
 
 Language Server は Ruby LSP に一本化しています（以前は Solargraph を併用していましたが廃止しました）。RuboCop の実行・フォーマットは Ruby LSP 経由で自動的に行われます。

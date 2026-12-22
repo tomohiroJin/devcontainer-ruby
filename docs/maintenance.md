@@ -1,6 +1,6 @@
 # 開発環境の保守記録
 
-調査日: 2026-11-05（初回）、2026-11-20（再確認・Ruby セキュリティ更新）、2026-12-16（再監査・Live Share のホスト構成。Issue #20、[下記](#2026-12-16-の再監査と-live-share-のホスト構成)）。対象: Issue #10、基点 `8979c3440d972d16772d93227e4aadb38aea39b2`。
+調査日: 2026-11-05（初回）、2026-11-20（再確認・Ruby セキュリティ更新）、2026-12-16（再監査・Live Share のホスト構成。Issue #20、[下記](#2026-12-16-の再監査と-live-share-のホスト構成)）、2026-12-22（gh を apt に戻す・baseline の再評価。[下記](#2026-12-22-gh-を-apt-リポジトリに戻す)）。対象: Issue #10、基点 `8979c3440d972d16772d93227e4aadb38aea39b2`。
 
 ## 採用方針と一次情報
 
@@ -120,7 +120,7 @@ Issue #20。[devcontainer-typescript#23](https://github.com/tomohiroJin/devconta
 | `hostRequirements` | 2 コア / 4GB。Codespaces の最小マシンで動くことを明示。Codespace 作成時に README を開く |
 | Live Share の前提ライブラリ | slim イメージには OpenSSL（libssl3t64）・zlib・libstdc++ だけがあり、ICU と Kerberos がない。`libicu76`、`libkrb5-3`、`libgssapi-krb5-2` を追加した。CI がコンテナ内で `ldconfig -p` により 6 ライブラリの存在を確認する |
 | 基本ツール | slim イメージには git 以外の基本ツールがない。`openssh-client`、`curl`、`jq`、`less`、`bash-completion` を追加した。nano・make は追加していない（make は build-essential に含まれる） |
-| GitHub CLI | 2.107.0。**公開バイナリではなく、公式のソースから golang.org/x/net を v0.64.0 に上げてビルドしている**（下記） |
+| GitHub CLI | 12-16 時点は 2.107.0 を公式のソースから golang.org/x/net v0.64.0 でビルドしていた（下記）。**2026-12-22 に GitHub の署名付き apt リポジトリからの導入に戻した**（[下記](#2026-12-22-gh-を-apt-リポジトリに戻す)） |
 | `/etc/gitconfig` | devcontainer-typescript と同じ。github.com の SSH の URL を HTTPS に読み替え、`core.quotepath=false`、`init.defaultBranch=main` など。SSH のままにする設定は `/etc/devcontainer/gitconfig-ssh` |
 | github.com のホスト鍵 | `/etc/ssh/ssh_known_hosts`。CI が指紋を[公式の値](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)と照合 |
 | シェルの履歴 | 名前付きボリューム `/commandhistory`（`devcontainer-ruby-history-${devcontainerId}`）。Debian の既定の `~/.bashrc` に `/etc/devcontainer/bashrc` の読み込みを追加 |
@@ -128,13 +128,13 @@ Issue #20。[devcontainer-typescript#23](https://github.com/tomohiroJin/devconta
 | 改行コード | `.gitattributes` で全テキストを LF に固定（バイナリは `binary`）。RuboCop の `Layout/EndOfLine` も `lf` にした（既定の `native` は Windows で CRLF を要求し、Windows の CI で全ファイルが違反になったため） |
 | ファイル名 | Windows で使えない名前（末尾の空白・ドット、`: * ? " < > \|`、予約名、大文字小文字だけの違い）がないことを `git ls-files` で確認した |
 
-**gh をソースからビルドしている理由**: gh の最新リリース 2.107.0（2026-12-10）の公開バイナリは golang.org/x/net v0.63.0 を含み、Trivy が High 2 件（CVE-2026-97044、CVE-2026-97047。v0.64.0 で修正）を検出する。監査ゲートは修正版のある指摘を baseline に入れず失敗させるため、Dockerfile の `gh-build` 段で次のようにビルドしている。
+**gh をソースからビルドしていた理由（2026-12-16 〜 2026-12-22。履歴）**: 当時の gh の最新リリース 2.107.0（2026-12-10）の公開バイナリは golang.org/x/net v0.63.0 を含み、Trivy が High 2 件（CVE-2026-97044、CVE-2026-97047。v0.64.0 で修正）を検出した。監査ゲートは修正版のある指摘を baseline に入れず失敗させるため、Dockerfile の `gh-build` 段で次のようにビルドしていた（2026-12-22 に削除）。
 
 - `git clone --branch v2.107.0 https://github.com/cli/cli` の結果がコミット `402901d…` であることを照合する。
 - `go get golang.org/x/net@v0.64.0` と `go mod tidy` を実行し、変更が `go.mod` / `go.sum` だけであることを確認する（作業環境での確認では `go.mod` の差分は x/net の 1 行）。モジュールは Go のチェックサムデータベースで検証される。
 - Go は公式 `golang:1.27.5-trixie`（digest 固定）。完成イメージには gh のバイナリと bash 補完だけをコピーする。
 
-gh の trunk はすでに x/net v0.64.0 を使っている。**x/net ≥ v0.64.0 を含む gh がリリースされたら、この段を削除し、GitHub の署名付き apt リポジトリ（`https://cli.github.com/packages`）からの導入に戻す**。鍵と手順は devcontainer-typescript の `.devcontainer/apt/` と Dockerfile と同じものを使う（鍵の SHA-256 は `6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b`）。Debian の `gh` は古いため使わない。
+当時、gh の trunk はすでに x/net v0.64.0 を使っていた。終了条件は「**x/net ≥ v0.64.0 を含む gh がリリースされたら、この段を削除し、GitHub の署名付き apt リポジトリ（`https://cli.github.com/packages`）からの導入に戻す**。鍵と手順は devcontainer-typescript の `.devcontainer/apt/` と Dockerfile と同じものを使う（鍵の SHA-256 は `6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b`）。Debian の `gh` は古いため使わない」とした。この条件は gh 2.108.0 で満たされた（下記）。
 
 ### CI
 
@@ -149,9 +149,21 @@ gh の trunk はすでに x/net v0.64.0 を使っている。**x/net ≥ v0.64.0
 
 - 公式 `ruby:4.0.10-trixie`（非 slim。コンパイラを含む）で、`scripts/setup.sh`（38 gems の frozen install）、RSpec **67 examples / 0 failures**、RuboCop **27 files / no offenses**、`scripts/test_editor_features.rb` の 8 項目、bundler-audit **0 件**（ruby-advisory-db `d11a2222`、2026-12-13）。root で実行したため、GEM_HOME の権限の確認は CI（vscode ユーザー）を正とする。
 - 監査ゲートの判定テスト 16 件。CI のログから再構成した両アーキテクチャのレポートで、新しい baseline の判定が `blocking: 0` になること。
-- gh のビルド段（golang イメージ、x/net の変更と `go version -m` の確認）。
+- gh のビルド段（golang イメージ、x/net の変更と `go version -m` の確認）。この段は 2026-12-22 に削除した。
 - actionlint 1.7.12。github.com のホスト鍵の指紋。
 
 CI でだけ確認したこと（作業環境から deb.debian.org に到達できず、apt 段を含むイメージをビルドできないため）: amd64 / arm64 の Dev Container のビルドとコンテナ内の全確認、Trivy のスキャンとゲート、Windows / macOS のホストでの RuboCop・RSpec と LF でのチェックアウト。
 
 未検証: Docker Desktop（macOS / Windows）上での Dev Container の起動、Codespaces の作成、Live Share のセッション（拡張の導入、ゲストの参加承認、ゲスト側の補完・診断、`.vsls.json` による除外）、VS Code の GUI 操作。Marketplace に到達できないため、Live Share 拡張の設定定義との照合もしていない。
+
+## 2026-12-22: gh を apt リポジトリに戻す
+
+Issue #20。調査日 2026-12-22。
+
+- **終了条件の充足**: gh v2.108.0（2026-12-16 公開）は golang.org/x/net v0.64.0 を使う。2026-12-21 には devcontainer-typescript と devcontainer-kotlin の CI が、apt リポジトリから `gh version 2.108.0 (2026-12-16)` を導入している。
+- **変更**: Dockerfile の `gh-build` 段（golang イメージ）と、そこからバイナリを取り込む `COPY` を削除した。gh は GitHub の署名付き apt リポジトリ（`https://cli.github.com/packages`）から導入する。鍵は devcontainer-typescript と同じ `.devcontainer/apt/githubcli-archive-keyring.gpg`（SHA-256 `6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b`、`SHA256SUMS` に記録。PR #21 の初版で使っていたものと同一）。CI はコンテナのビルド前と、コンテナ内に置かれた鍵の両方でこの値を照合する。
+- **bash 補完**: パッケージが `/usr/share/bash-completion/completions/gh` を含む。CI は存在と、それが dpkg の管理下にあること（`dpkg -S`）を確認する。従来の `gh completion -s bash` による生成はやめた。
+- **版の確認**: CI は特定の版に固定せず、導入された gh のパッケージ版が **2.108.0 以上**であること（`dpkg --compare-versions`）を確認する。apt リポジトリの将来の版は Dockerfile では固定しないため、新しい版の Go 依存の指摘は Trivy とゲートで検出する。
+- **Dependabot**: `docker` の設定は `.devcontainer` の Dockerfile 全体（Ruby のベースイメージ）を対象とするもので、golang イメージ専用の設定はなかった。変更していない。
+- 作業環境からは cli.github.com に到達できず、Docker Hub も制限されるため、イメージのビルドとスキャンは CI で行った。結果と baseline の再評価は [残件一覧](security-follow-up.md)。
+- **baseline の再評価（2026-12-23 承認）**: 期限 2026-12-30 の前に、この PR の CI run [51062996993](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/51062996993) の両アーキテクチャの検出（High 121 / Critical 2、修正版なし）で再評価した。検出されなくなった 16 entry を削除、新規 20 entry（glibc・krb5・SQLite・linux-libc-dev）を追加し、123 entry、期限 2027-01-05 とした。新規分と期限は 2026-12-23（JST）にメンテナーが承認した。
