@@ -13,7 +13,7 @@
 **解消（baseline から削除。例外を狭めるだけで、承認は不要）**: 両アーキテクチャで検出されなくなった **16 entry**。
 
 - sudo の CVE-2026-150135（1 entry）: `apt-get upgrade` で sudo が 1.9.16p2-3+deb13u5 → **1.9.16p2-3+deb13u8** に上がり、sudo の High/Critical の指摘はなくなった。
-- linux-libc-dev 6.12.122-1 の 15 entry（15 CVE、**Critical 1 件を含む**）: CVE-2026-98364、CVE-2026-143188、CVE-2026-143230、CVE-2026-143240、CVE-2026-143286、CVE-2026-143470、CVE-2026-143471、CVE-2026-143483、CVE-2026-143506、CVE-2026-143579、CVE-2026-143633、CVE-2026-143661、CVE-2026-143763、CVE-2026-145924（Critical）、CVE-2026-145925。導入版は同じで、2026-12-16 21:17 UTC の CI run [49907147142](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49907147142) から検出されなくなっていたもの。今回も両アーキテクチャで検出されなかった。Trivy DB 側の変化とみられるが、**原因は確認できていない**（security-tracker.debian.org はこの作業環境から到達できず、直接照合していない）。再び検出されれば、ゲートが新規として止める。
+- linux-libc-dev 6.12.122-1 の 15 entry（15 CVE、**Critical 1 件を含む**）: CVE-2026-98364、CVE-2026-143188、CVE-2026-143230、CVE-2026-143240、CVE-2026-143286、CVE-2026-143470、CVE-2026-143471、CVE-2026-143483、CVE-2026-143506、CVE-2026-143579、CVE-2026-143633、CVE-2026-143661、CVE-2026-143763、CVE-2026-145924（Critical）、CVE-2026-145925。導入版は同じで、2026-12-16 21:17 UTC の CI run [49907147142](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49907147142) から検出されなくなっていたもの。今回も両アーキテクチャで検出されなかった。2026-12-23 に原因を確認した: [devcontainer-c の 2026-12-23 の再評価](https://github.com/tomohiroJin/devcontainer-c/blob/main/docs/security-status.md)で Trivy DB（UpdatedAt 2026-12-22T19:13:42Z）を読んだところ、これらの CVE の修正版は `6.12.122-1`（DSA-6716-1）で、導入版は修正済みだった。12-16 に検出されたのは、当時の DB にこの修正版が登録されていなかったためとみられる（当時の DB は確認していない）。security-tracker.debian.org はこの作業環境から到達できず、直接照合していない。再び検出されれば、ゲートが新規として止める。
 
 **修正で減らせたもの**: 上記の sudo のほか、`apt-get upgrade` で libc6 / libc-bin（2.41-12+deb13u5 → deb13u6）、OpenSSL（3.5.9 → 3.5.10）、libzstd1、passwd / login.defs が更新された。修正版のある指摘はないため、イメージの digest の更新で解消できる指摘もない。Docker Hub の `4.0.10-slim-trixie` には 2026-12-19 更新の新しい digest があるが、この PR では変更していない（Dependabot の更新で扱う）。
 
@@ -128,7 +128,7 @@
 **2026-12-17 の追加（承認済み）**: 上記の承認後、手動の CI run [49907147142](https://github.com/tomohiroJin/devcontainer-ruby/actions/runs/49907147142)（2026-12-16 21:17 UTC、Trivy 0.77.0）で、Trivy DB の更新により krb5 の [CVE-2026-137717](https://security-tracker.debian.org/tracker/CVE-2026-137717)（High、「krb5: Denial of Service via KDC stack exhaustion」、Debian の状態は `affected`、修正版なし）が libgssapi-krb5-2・libk5crypto3・libkrb5-3・libkrb5support0（1.21.3-5+deb13u2）に新規で検出され、ゲートが両アーキテクチャで止めた。メンテナー（tomohiroJin）が同日これを確認し、同じ期限（2026-12-30）で 4 entry の追加を承認した。baseline は計 119 entry（High 116、Critical 3）になった。下の表は 12-16 の再評価時点の 115 件で、この 4 件は含まない。
 
 - このコンテナは KDC を動かさず Kerberos も未設定だが、未到達の根拠にはしない（[露出評価](security-exposure.md)）。4 パッケージは git と Live Share の前提で、削除できない。
-- 同じ run では、baseline にある linux-libc-dev 6.12.122-1 の 15 entry が検出されなかった（検出は High 102、Critical 2）。Trivy DB 側の変化とみられるが原因は未確認で、entry は期限の再評価まで残している。2026-12-22 の再評価で削除した（上記）。
+- 同じ run では、baseline にある linux-libc-dev 6.12.122-1 の 15 entry が検出されなかった（検出は High 102、Critical 2）。当時は原因が未確認で、entry は期限の再評価まで残した。2026-12-22 の再評価で削除し、原因は 2026-12-23 に確認した（上記。導入版が修正済みだった）。
 
 追跡: [Issue #20](https://github.com/tomohiroJin/devcontainer-ruby/issues/20)。担当: Repository メンテナー。
 
